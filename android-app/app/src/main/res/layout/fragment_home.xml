@@ -164,7 +164,7 @@
                     android:layout_marginStart="10dp"
                     android:background="@drawable/ui_button_primary"
                     android:contentDescription="扫码录入"
-                    android:src="@drawable/ic_nav_reminders"
+                    android:src="@drawable/ic_nav_reminders_vector"
                     android:tint="?attr/uiSurface" />
             </LinearLayout>
 

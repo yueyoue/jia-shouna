@@ -3,6 +3,6 @@
     <item android:id="@+id/nav_home" android:icon="@drawable/ic_nav_home" android:title="首页" />
     <item android:id="@+id/nav_spaces" android:icon="@drawable/ic_nav_spaces" android:title="空间" />
     <item android:id="@+id/nav_outfit" android:icon="@drawable/ic_nav_outfit" android:title="衣帽间" />
-    <item android:id="@+id/nav_reminders" android:icon="@drawable/ic_nav_reminders" android:title="提醒" />
+    <item android:id="@+id/nav_reminders" android:icon="@drawable/ic_nav_reminders_vector" android:title="提醒" />
     <item android:id="@+id/nav_profile" android:icon="@drawable/ic_nav_user" android:title="我的" />
 </menu>
