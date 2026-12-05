@@ -196,7 +196,7 @@ public class SpaceDetailActivity extends BaseActivity {
         TextView title = new TextView(this);
         title.setText("📁 容器");
         title.setTextSize(14);
-        title.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk, 0xFF22262B));
+        title.setTextColor(com.jiashouna.app.utils.ThemeManager.color(SpaceDetailActivity.this, R.attr.uiInk, 0xFF22262B));
         title.setTypeface(null, Typeface.BOLD);
         header.addView(title);
 
@@ -254,13 +254,13 @@ public class SpaceDetailActivity extends BaseActivity {
         android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
         bg.setCornerRadius(dp(20));
         if (selected) {
-            bg.setColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiPrimary, 0xFF2F6B5F));
+            bg.setColor(com.jiashouna.app.utils.ThemeManager.color(SpaceDetailActivity.this, R.attr.uiPrimary, 0xFF2F6B5F));
             tv.setTextColor(Color.WHITE);
             tv.setTypeface(null, Typeface.BOLD);
         } else {
-            bg.setColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiSurfaceSoft, 0xFFF1EFE9));
-            bg.setStroke(dp(1), com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiLine, 0xFFE8E5DE));
-            tv.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk2, 0xFF66706A));
+            bg.setColor(com.jiashouna.app.utils.ThemeManager.color(SpaceDetailActivity.this, R.attr.uiSurfaceSoft, 0xFFF1EFE9));
+            bg.setStroke(dp(1), com.jiashouna.app.utils.ThemeManager.color(SpaceDetailActivity.this, R.attr.uiLine, 0xFFE8E5DE));
+            tv.setTextColor(com.jiashouna.app.utils.ThemeManager.color(SpaceDetailActivity.this, R.attr.uiInk2, 0xFF66706A));
         }
         tv.setBackground(bg);
         return tv;
@@ -354,7 +354,7 @@ public class SpaceDetailActivity extends BaseActivity {
         imgIcon.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
         android.graphics.drawable.GradientDrawable iconBg = new android.graphics.drawable.GradientDrawable();
         iconBg.setCornerRadius(dp(10));
-        iconBg.setColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiPrimarySoft, 0xFFE7F0EA));
+        iconBg.setColor(com.jiashouna.app.utils.ThemeManager.color(SpaceDetailActivity.this, R.attr.uiPrimarySoft, 0xFFE7F0EA));
         imgIcon.setBackground(iconBg);
         LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(dp(48), dp(48));
         imgIcon.setLayoutParams(iconLp);
@@ -383,7 +383,7 @@ public class SpaceDetailActivity extends BaseActivity {
         TextView name = new TextView(this);
         name.setText(item.has("name") ? item.get("name").getAsString() : "");
         name.setTextSize(14);
-        name.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk, 0xFF22262B));
+        name.setTextColor(com.jiashouna.app.utils.ThemeManager.color(SpaceDetailActivity.this, R.attr.uiInk, 0xFF22262B));
         name.setTypeface(null, Typeface.BOLD);
 
         // 元数据行：数量 · 状态
@@ -407,16 +407,16 @@ public class SpaceDetailActivity extends BaseActivity {
         TextView qtyTv = new TextView(this);
         qtyTv.setText("× " + qty + unit);
         qtyTv.setTextSize(11);
-        qtyTv.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk2, 0xFF66706A));
+        qtyTv.setTextColor(com.jiashouna.app.utils.ThemeManager.color(SpaceDetailActivity.this, R.attr.uiInk2, 0xFF66706A));
 
         TextView sep = new TextView(this);
         sep.setText(" · ");
         sep.setTextSize(11);
-        sep.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk3, 0xFF6E746E));
+        sep.setTextColor(com.jiashouna.app.utils.ThemeManager.color(SpaceDetailActivity.this, R.attr.uiInk3, 0xFF6E746E));
 
         TextView statusTv = new TextView(this);
         String statusText = "✓ 在库";
-        int statusColor = com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiPrimary, 0xFF2F6B5F);
+        int statusColor = com.jiashouna.app.utils.ThemeManager.color(SpaceDetailActivity.this, R.attr.uiPrimary, 0xFF2F6B5F);
 
         // 检查是否临期
         if (item.has("expiry_date") && !item.get("expiry_date").isJsonNull()) {
@@ -427,13 +427,13 @@ public class SpaceDetailActivity extends BaseActivity {
                 long daysLeft = (expMillis - System.currentTimeMillis()) / (24 * 60 * 60 * 1000);
                 if (daysLeft < 0) {
                     statusText = "⚠ 已过期";
-                    statusColor = com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiClay, 0xFF9E4A32);
+                    statusColor = com.jiashouna.app.utils.ThemeManager.color(SpaceDetailActivity.this, R.attr.uiClay, 0xFF9E4A32);
                 } else if (daysLeft <= 7) {
                     statusText = "⚠ " + daysLeft + "天后过期";
-                    statusColor = com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiAmber, 0xFF8A5A2B);
+                    statusColor = com.jiashouna.app.utils.ThemeManager.color(SpaceDetailActivity.this, R.attr.uiAmber, 0xFF8A5A2B);
                 } else if (daysLeft <= 30) {
                     statusText = "⏰ " + daysLeft + "天后过期";
-                    statusColor = com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiAmber, 0xFF8A5A2B);
+                    statusColor = com.jiashouna.app.utils.ThemeManager.color(SpaceDetailActivity.this, R.attr.uiAmber, 0xFF8A5A2B);
                 }
             } catch (Exception ignored) {}
         }
@@ -443,7 +443,7 @@ public class SpaceDetailActivity extends BaseActivity {
             int threshold = (int) Double.parseDouble(item.get("stock_threshold").getAsString());
             if (threshold > 0 && qty <= threshold) {
                 statusText = "⚠ 库存不足";
-                statusColor = com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiAmber, 0xFF8A5A2B);
+                statusColor = com.jiashouna.app.utils.ThemeManager.color(SpaceDetailActivity.this, R.attr.uiAmber, 0xFF8A5A2B);
             }
         }
 
@@ -462,7 +462,7 @@ public class SpaceDetailActivity extends BaseActivity {
         TextView arrow = new TextView(this);
         arrow.setText("›");
         arrow.setTextSize(18);
-        arrow.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk3, 0xFF6E746E));
+        arrow.setTextColor(com.jiashouna.app.utils.ThemeManager.color(SpaceDetailActivity.this, R.attr.uiInk3, 0xFF6E746E));
 
         row.addView(imgIcon);
         row.addView(info);
@@ -492,7 +492,7 @@ public class SpaceDetailActivity extends BaseActivity {
             wrapper.setOrientation(LinearLayout.VERTICAL);
             wrapper.addView(row);
             View divider = new View(this);
-            divider.setBackgroundColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiSurfaceSoft, 0xFFF1EFE9));
+            divider.setBackgroundColor(com.jiashouna.app.utils.ThemeManager.color(SpaceDetailActivity.this, R.attr.uiSurfaceSoft, 0xFFF1EFE9));
             LinearLayout.LayoutParams divLp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, dp(1));
             divLp.setMarginStart(dp(76));
@@ -532,7 +532,7 @@ public class SpaceDetailActivity extends BaseActivity {
         TextView tv = new TextView(this);
         tv.setText(text);
         tv.setTextSize(12);
-        tv.setTextColor(isBold ? com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk, 0xFF22262B) : com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk2, 0xFF66706A));
+        tv.setTextColor(isBold ? com.jiashouna.app.utils.ThemeManager.color(SpaceDetailActivity.this, R.attr.uiInk, 0xFF22262B) : com.jiashouna.app.utils.ThemeManager.color(SpaceDetailActivity.this, R.attr.uiInk2, 0xFF66706A));
         if (isBold) tv.setTypeface(null, Typeface.BOLD);
         layoutBreadcrumb.addView(tv);
     }
@@ -541,7 +541,7 @@ public class SpaceDetailActivity extends BaseActivity {
         TextView tv = new TextView(this);
         tv.setText("/");
         tv.setTextSize(12);
-        tv.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk3, 0xFF6E746E));
+        tv.setTextColor(com.jiashouna.app.utils.ThemeManager.color(SpaceDetailActivity.this, R.attr.uiInk3, 0xFF6E746E));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         lp.setMarginStart(dp(4));

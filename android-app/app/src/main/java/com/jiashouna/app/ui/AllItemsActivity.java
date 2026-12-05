@@ -305,7 +305,7 @@ public class AllItemsActivity extends BaseActivity {
             LinearLayout.LayoutParams.MATCH_PARENT, dp(100));
         imgView.setLayoutParams(imgLp);
         imgView.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        imgView.setBackgroundColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiPrimarySoft, 0xFFE7F0EA));
+        imgView.setBackgroundColor(com.jiashouna.app.utils.ThemeManager.color(AllItemsActivity.this, R.attr.uiPrimarySoft, 0xFFE7F0EA));
         if (!coverUrl.isEmpty()) {
             String fullUrl = coverUrl.startsWith("http") ? coverUrl : "https://sn.tthsdd.top/backend/uploads/" + coverUrl;
             try {
@@ -331,7 +331,7 @@ public class AllItemsActivity extends BaseActivity {
         TextView tvName = new TextView(this);
         tvName.setText(name);
         tvName.setTextSize(13);
-        tvName.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk, 0xFF22262B));
+        tvName.setTextColor(com.jiashouna.app.utils.ThemeManager.color(AllItemsActivity.this, R.attr.uiInk, 0xFF22262B));
         tvName.setTypeface(null, Typeface.BOLD);
         tvName.setMaxLines(1);
         tvName.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -354,7 +354,7 @@ public class AllItemsActivity extends BaseActivity {
         TextView tvMeta = new TextView(this);
         tvMeta.setText("× " + qty + unit + (spaceName.isEmpty() ? "" : " · " + spaceName));
         tvMeta.setTextSize(11);
-        tvMeta.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk2, 0xFF66706A));
+        tvMeta.setTextColor(com.jiashouna.app.utils.ThemeManager.color(AllItemsActivity.this, R.attr.uiInk2, 0xFF66706A));
         tvMeta.setMaxLines(1);
         tvMeta.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams metaLp = new LinearLayout.LayoutParams(
@@ -377,7 +377,7 @@ public class AllItemsActivity extends BaseActivity {
     private android.graphics.Bitmap createEmojiBitmap(String emoji, int size) {
         android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888);
         android.graphics.Canvas canvas = new android.graphics.Canvas(bitmap);
-        canvas.drawColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiPrimarySoft, 0xFFE7F0EA));
+        canvas.drawColor(com.jiashouna.app.utils.ThemeManager.color(AllItemsActivity.this, R.attr.uiPrimarySoft, 0xFFE7F0EA));
         android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
         paint.setTextSize(size * 0.6f);
         paint.setTextAlign(android.graphics.Paint.Align.CENTER);
@@ -402,7 +402,7 @@ public class AllItemsActivity extends BaseActivity {
         imgIcon.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
         android.graphics.drawable.GradientDrawable imgBg = new android.graphics.drawable.GradientDrawable();
         imgBg.setCornerRadius(dp(10));
-        imgBg.setColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiPrimarySoft, 0xFFE7F0EA));
+        imgBg.setColor(com.jiashouna.app.utils.ThemeManager.color(AllItemsActivity.this, R.attr.uiPrimarySoft, 0xFFE7F0EA));
         imgIcon.setBackground(imgBg);
         imgIcon.setLayoutParams(new LinearLayout.LayoutParams(dp(48), dp(48)));
         if (!coverImage.isEmpty()) {
@@ -422,7 +422,7 @@ public class AllItemsActivity extends BaseActivity {
             String emoji = getCategoryIcon(category);
             android.graphics.Bitmap emojiBitmap = android.graphics.Bitmap.createBitmap(dp(48), dp(48), android.graphics.Bitmap.Config.ARGB_8888);
             android.graphics.Canvas canvas = new android.graphics.Canvas(emojiBitmap);
-            canvas.drawColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiPrimarySoft, 0xFFE7F0EA));
+            canvas.drawColor(com.jiashouna.app.utils.ThemeManager.color(AllItemsActivity.this, R.attr.uiPrimarySoft, 0xFFE7F0EA));
             android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
             paint.setTextSize(dp(24));
             paint.setTextAlign(android.graphics.Paint.Align.CENTER);
@@ -445,7 +445,7 @@ public class AllItemsActivity extends BaseActivity {
         TextView name = new TextView(this);
         name.setText(item.has("name") ? item.get("name").getAsString() : "");
         name.setTextSize(14);
-        name.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk, 0xFF22262B));
+        name.setTextColor(com.jiashouna.app.utils.ThemeManager.color(AllItemsActivity.this, R.attr.uiInk, 0xFF22262B));
         name.setTypeface(null, Typeface.BOLD);
         info.addView(name);
 
@@ -466,7 +466,7 @@ public class AllItemsActivity extends BaseActivity {
         TextView meta = new TextView(this);
         meta.setText("× " + qty + unit + (spaceName.isEmpty() ? "" : " · " + spaceName));
         meta.setTextSize(11);
-        meta.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk2, 0xFF66706A));
+        meta.setTextColor(com.jiashouna.app.utils.ThemeManager.color(AllItemsActivity.this, R.attr.uiInk2, 0xFF66706A));
         metaRow.addView(meta);
 
         info.addView(metaRow);
@@ -476,7 +476,7 @@ public class AllItemsActivity extends BaseActivity {
         TextView arrow = new TextView(this);
         arrow.setText("›");
         arrow.setTextSize(18);
-        arrow.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk3, 0xFF6E746E));
+        arrow.setTextColor(com.jiashouna.app.utils.ThemeManager.color(AllItemsActivity.this, R.attr.uiInk3, 0xFF6E746E));
         row.addView(arrow);
 
         int itemId = item.has("id") ? item.get("id").getAsInt() : 0;
@@ -491,7 +491,7 @@ public class AllItemsActivity extends BaseActivity {
             wrapper.setOrientation(LinearLayout.VERTICAL);
             wrapper.addView(row);
             View divider = new View(this);
-            divider.setBackgroundColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiSurfaceSoft, 0xFFF1EFE9));
+            divider.setBackgroundColor(com.jiashouna.app.utils.ThemeManager.color(AllItemsActivity.this, R.attr.uiSurfaceSoft, 0xFFF1EFE9));
             LinearLayout.LayoutParams divLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(1));
             divLp.setMarginStart(dp(76));
             divider.setLayoutParams(divLp);
@@ -534,8 +534,8 @@ public class AllItemsActivity extends BaseActivity {
             TextView banner = new TextView(this);
             banner.setText("📱 离线模式 · 显示缓存数据（" + cached.size() + "件）");
             banner.setTextSize(12);
-            banner.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk2, 0xFF66706A));
-            banner.setBackgroundColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiPrimarySoft, 0xFFE7F0EA));
+            banner.setTextColor(com.jiashouna.app.utils.ThemeManager.color(AllItemsActivity.this, R.attr.uiInk2, 0xFF66706A));
+            banner.setBackgroundColor(com.jiashouna.app.utils.ThemeManager.color(AllItemsActivity.this, R.attr.uiPrimarySoft, 0xFFE7F0EA));
             banner.setPadding(dp(16), dp(8), dp(16), dp(8));
             layoutItems.addView(banner);
         }
