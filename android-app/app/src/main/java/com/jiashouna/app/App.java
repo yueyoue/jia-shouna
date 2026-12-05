@@ -88,6 +88,8 @@ public class App extends Application {
     }
 
     public void logout() {
-        getPrefs().edit().clear().apply();
+        // 退出登录只清账户数据，保留用户已选的主题
+        int theme = com.jiashouna.app.utils.ThemeManager.getIndex(this);
+        getPrefs().edit().clear().putInt(com.jiashouna.app.utils.ThemeManager.KEY, theme).apply();
     }
 }

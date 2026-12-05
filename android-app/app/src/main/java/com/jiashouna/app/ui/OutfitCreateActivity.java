@@ -16,7 +16,7 @@ import java.util.*;
  * 创建/编辑套装
  * 支持多维筛选（分类/颜色/季节）快速添加物品
  */
-public class OutfitCreateActivity extends AppCompatActivity {
+public class OutfitCreateActivity extends BaseActivity {
     private EditText etName, etNote, etSearch;
     private Spinner spSeason, spOccasion, spFilterCategory, spFilterColor, spFilterSeason;
     private LinearLayout layoutSelected, layoutPicker;

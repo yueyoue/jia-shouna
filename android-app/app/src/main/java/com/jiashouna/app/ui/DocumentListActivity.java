@@ -21,7 +21,7 @@ import com.jiashouna.app.api.ApiClient;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
-public class DocumentListActivity extends AppCompatActivity {
+public class DocumentListActivity extends BaseActivity {
     private RecyclerView rvDocuments;
     private SwipeRefreshLayout swipeRefresh;
     private LinearLayout layoutCategories, layoutStats, layoutEmpty;

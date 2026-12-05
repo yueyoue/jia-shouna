@@ -12,7 +12,7 @@ import com.google.zxing.integration.android.IntentResult;
 /**
  * 条码扫描Activity - 使用ZXing IntentIntegrator，强制竖屏
  */
-public class BarcodeScanActivity extends AppCompatActivity {
+public class BarcodeScanActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         // 强制竖屏 - 必须在super.onCreate之前设置

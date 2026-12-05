@@ -103,7 +103,7 @@ public class RemindersFragment extends Fragment {
                 tabs[i].setTextColor(Color.WHITE);
             } else {
                 tabs[i].setBackgroundResource(R.drawable.bg_filter_chip_inactive);
-                tabs[i].setTextColor(Color.parseColor("#718096"));
+                tabs[i].setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk2, 0xFF66706A));
             }
         }
     }
@@ -320,7 +320,7 @@ public class RemindersFragment extends Fragment {
         LinearLayout.LayoutParams borderLp = new LinearLayout.LayoutParams(dp(4), LinearLayout.LayoutParams.MATCH_PARENT);
         leftBorder.setLayoutParams(borderLp);
         GradientDrawable borderDrawable = new GradientDrawable();
-        borderDrawable.setColor(isExpired ? Color.parseColor("#F56565") : Color.parseColor("#ED8936"));
+        borderDrawable.setColor(isExpired ? com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiClay, 0xFF9E4A32) : com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiAmber, 0xFF8A5A2B));
         float[] radii = {dp(12), dp(12), 0, 0, 0, 0, dp(12), dp(12)};
         borderDrawable.setCornerRadii(radii);
         leftBorder.setBackground(borderDrawable);
@@ -345,7 +345,7 @@ public class RemindersFragment extends Fragment {
         String emoji = getCategoryEmoji(item);
         thumb.setText(emoji);
         GradientDrawable thumbBg = new GradientDrawable();
-        thumbBg.setColor(Color.parseColor("#FFF5F5"));
+        thumbBg.setColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiClaySoft, 0xFFFBEDE6));
         thumbBg.setCornerRadius(dp(8));
         thumb.setBackground(thumbBg);
         card.addView(thumb);
@@ -361,7 +361,7 @@ public class RemindersFragment extends Fragment {
         TextView name = new TextView(ctx);
         name.setText(goodsName);
         name.setTextSize(14);
-        name.setTextColor(Color.parseColor("#2D3748"));
+        name.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk, 0xFF22262B));
         name.setTypeface(null, Typeface.BOLD);
         name.setMaxLines(1);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -371,13 +371,13 @@ public class RemindersFragment extends Fragment {
         TextView status = new TextView(ctx);
         if (isExpired) {
             status.setText("已过期 " + Math.abs(daysLeft) + " 天");
-            status.setTextColor(Color.parseColor("#F56565"));
+            status.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiClay, 0xFF9E4A32));
         } else if (daysLeft == 0) {
             status.setText("今天到期");
-            status.setTextColor(Color.parseColor("#F56565"));
+            status.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiClay, 0xFF9E4A32));
         } else {
             status.setText(daysLeft + " 天后过期");
-            status.setTextColor(Color.parseColor("#ED8936"));
+            status.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiAmber, 0xFF8A5A2B));
         }
         status.setTextSize(12);
         status.setTypeface(null, Typeface.BOLD);
@@ -390,7 +390,7 @@ public class RemindersFragment extends Fragment {
                 TextView locTv = new TextView(ctx);
                 locTv.setText("📍 " + loc);
                 locTv.setTextSize(11);
-                locTv.setTextColor(Color.parseColor("#A0AEC0"));
+                locTv.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk3, 0xFF6E746E));
                 info.addView(locTv);
             }
         }
@@ -401,11 +401,11 @@ public class RemindersFragment extends Fragment {
         TextView btnHandle = new TextView(ctx);
         btnHandle.setText("标记已处理");
         btnHandle.setTextSize(11);
-        btnHandle.setTextColor(Color.parseColor("#9B4500"));
+        btnHandle.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiPrimary, 0xFF2F6B5F));
         btnHandle.setPadding(dp(10), dp(6), dp(10), dp(6));
         GradientDrawable handleBg = new GradientDrawable();
         handleBg.setColor(Color.TRANSPARENT);
-        handleBg.setStroke(dp(1), Color.parseColor("#9B4500"));
+        handleBg.setStroke(dp(1), com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiPrimary, 0xFF2F6B5F));
         handleBg.setCornerRadius(dp(16));
         btnHandle.setBackground(handleBg);
         card.addView(btnHandle);
@@ -482,7 +482,7 @@ public class RemindersFragment extends Fragment {
         icon.setTextSize(22);
         icon.setText(getCategoryEmoji(item));
         GradientDrawable iconBg = new GradientDrawable();
-        iconBg.setColor(Color.parseColor("#EBF8FF"));
+        iconBg.setColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiPrimarySoft, 0xFFE7F0EA));
         iconBg.setCornerRadius(dp(8));
         icon.setBackground(iconBg);
         card.addView(icon);
@@ -500,7 +500,7 @@ public class RemindersFragment extends Fragment {
         TextView name = new TextView(ctx);
         name.setText(goodsName);
         name.setTextSize(14);
-        name.setTextColor(Color.parseColor("#2D3748"));
+        name.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk, 0xFF22262B));
         name.setTypeface(null, Typeface.BOLD);
         info.addView(name);
 
@@ -551,7 +551,7 @@ public class RemindersFragment extends Fragment {
         TextView stockText = new TextView(ctx);
         stockText.setText("当前库存: " + current + " / 阈值: " + threshold);
         stockText.setTextSize(11);
-        stockText.setTextColor(Color.parseColor("#718096"));
+        stockText.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk2, 0xFF66706A));
         LinearLayout.LayoutParams stockLp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         stockLp.topMargin = dp(4);
@@ -568,7 +568,7 @@ public class RemindersFragment extends Fragment {
         btnCart.setWidth(dp(40));
         btnCart.setHeight(dp(40));
         GradientDrawable cartBg = new GradientDrawable();
-        cartBg.setColor(Color.parseColor("#9B4500"));
+        cartBg.setColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiPrimary, 0xFF2F6B5F));
         cartBg.setCornerRadius(dp(20));
         btnCart.setBackground(cartBg);
         card.addView(btnCart);
@@ -623,7 +623,7 @@ public class RemindersFragment extends Fragment {
         GradientDrawable border = new GradientDrawable();
         border.setColor(Color.WHITE);
         border.setCornerRadius(dp(12));
-        border.setStroke(dp(1), Color.parseColor("#E2E8F0"));
+        border.setStroke(dp(1), com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiLine, 0xFFE8E5DE));
         card.setBackground(border);
 
         // Info column
@@ -638,7 +638,7 @@ public class RemindersFragment extends Fragment {
         TextView titleTv = new TextView(ctx);
         titleTv.setText(title);
         titleTv.setTextSize(14);
-        titleTv.setTextColor(Color.parseColor("#2D3748"));
+        titleTv.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk, 0xFF22262B));
         titleTv.setTypeface(null, Typeface.BOLD);
         info.addView(titleTv);
 
@@ -660,7 +660,7 @@ public class RemindersFragment extends Fragment {
             TextView timeTv = new TextView(ctx);
             timeTv.setText("⏰ " + timeText);
             timeTv.setTextSize(12);
-            timeTv.setTextColor(Color.parseColor("#718096"));
+            timeTv.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk2, 0xFF66706A));
             info.addView(timeTv);
         }
 
@@ -670,7 +670,7 @@ public class RemindersFragment extends Fragment {
         TextView arrow = new TextView(ctx);
         arrow.setText("›");
         arrow.setTextSize(20);
-        arrow.setTextColor(Color.parseColor("#A0AEC0"));
+        arrow.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk3, 0xFF6E746E));
         card.addView(arrow);
 
         // Click to detail if goods_id exists
@@ -771,7 +771,7 @@ public class RemindersFragment extends Fragment {
         GradientDrawable cardBg = new GradientDrawable();
         cardBg.setColor(Color.WHITE);
         cardBg.setCornerRadius(dp(12));
-        cardBg.setStroke(dp(1), Color.parseColor("#E2E8F0"));
+        cardBg.setStroke(dp(1), com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiLine, 0xFFE8E5DE));
         card.setBackground(cardBg);
 
         // 左侧图标
@@ -782,7 +782,7 @@ public class RemindersFragment extends Fragment {
         icon.setTextSize(22);
         icon.setText("📤");
         GradientDrawable iconBg = new GradientDrawable();
-        iconBg.setColor(Color.parseColor("#FFFAF0"));
+        iconBg.setColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiAmberSoft, 0xFFFCF3E7));
         iconBg.setCornerRadius(dp(8));
         icon.setBackground(iconBg);
         card.addView(icon);
@@ -797,20 +797,20 @@ public class RemindersFragment extends Fragment {
         TextView nameTv = new TextView(ctx);
         nameTv.setText(goodsName);
         nameTv.setTextSize(14);
-        nameTv.setTextColor(Color.parseColor("#2D3748"));
+        nameTv.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk, 0xFF22262B));
         nameTv.setTypeface(null, Typeface.BOLD);
         info.addView(nameTv);
 
         TextView lendToTv = new TextView(ctx);
         lendToTv.setText("借给: " + lendTo + " · " + (int) qty + "件");
         lendToTv.setTextSize(12);
-        lendToTv.setTextColor(Color.parseColor("#718096"));
+        lendToTv.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk2, 0xFF66706A));
         info.addView(lendToTv);
 
         TextView timeTv = new TextView(ctx);
         timeTv.setText("已借 " + daysSince + " 天");
         timeTv.setTextSize(11);
-        timeTv.setTextColor(daysSince > 30 ? Color.parseColor("#F56565") : Color.parseColor("#A0AEC0"));
+        timeTv.setTextColor(daysSince > 30 ? com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiClay, 0xFF9E4A32) : com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk3, 0xFF6E746E));
         info.addView(timeTv);
 
         card.addView(info);
@@ -819,11 +819,11 @@ public class RemindersFragment extends Fragment {
         TextView btnReturn = new TextView(ctx);
         btnReturn.setText("归还");
         btnReturn.setTextSize(12);
-        btnReturn.setTextColor(Color.parseColor("#38A169"));
+        btnReturn.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiPrimary, 0xFF2F6B5F));
         btnReturn.setPadding(dp(12), dp(6), dp(12), dp(6));
         GradientDrawable retBg = new GradientDrawable();
         retBg.setColor(Color.TRANSPARENT);
-        retBg.setStroke(dp(1), Color.parseColor("#38A169"));
+        retBg.setStroke(dp(1), com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiPrimary, 0xFF2F6B5F));
         retBg.setCornerRadius(dp(16));
         btnReturn.setBackground(retBg);
         card.addView(btnReturn);
@@ -921,7 +921,7 @@ public class RemindersFragment extends Fragment {
         TextView tv = new TextView(getActivity());
         tv.setText(text);
         tv.setGravity(Gravity.CENTER);
-        tv.setTextColor(Color.parseColor("#A0AEC0"));
+        tv.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk3, 0xFF6E746E));
         tv.setTextSize(14);
         tv.setPadding(0, dp(40), 0, dp(40));
         parent.addView(tv);
@@ -938,7 +938,7 @@ public class RemindersFragment extends Fragment {
         TextView tv = new TextView(getActivity());
         tv.setText("加载中...");
         tv.setGravity(Gravity.CENTER);
-        tv.setTextColor(Color.parseColor("#A0AEC0"));
+        tv.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk3, 0xFF6E746E));
         tv.setTextSize(13);
         tv.setPadding(0, dp(8), 0, 0);
         layout.addView(tv);

@@ -304,14 +304,14 @@ public class SpacesFragment extends Fragment {
         TextView tvName = new TextView(getActivity());
         tvName.setText(name);
         tvName.setTextSize(18);
-        tvName.setTextColor(Color.parseColor("#121C2C"));
+        tvName.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk, 0xFF22262B));
         tvName.setTypeface(null, Typeface.BOLD);
         info.addView(tvName);
 
         TextView tvDesc = new TextView(getActivity());
         tvDesc.setText(itemCount + " 件物品");
         tvDesc.setTextSize(12);
-        tvDesc.setTextColor(Color.parseColor("#564338"));
+        tvDesc.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk2, 0xFF66706A));
         info.addView(tvDesc);
 
         header.addView(info);
@@ -321,7 +321,7 @@ public class SpacesFragment extends Fragment {
             TextView arrow = new TextView(getActivity());
             arrow.setText(isExpanded ? "▼" : "▶");
             arrow.setTextSize(14);
-            arrow.setTextColor(Color.parseColor("#564338"));
+            arrow.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk2, 0xFF66706A));
             LinearLayout.LayoutParams arrowLp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
             arrowLp.gravity = Gravity.CENTER_VERTICAL;
@@ -368,7 +368,7 @@ public class SpacesFragment extends Fragment {
             boolean isExpanded = expandedState.containsKey(id) ? expandedState.get(id) : true;
             arrow.setText(isExpanded ? "▼" : "▶");
             arrow.setTextSize(12);
-            arrow.setTextColor(Color.parseColor("#564338"));
+            arrow.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk2, 0xFF66706A));
             arrow.setPadding(0, 0, dp(8), 0);
             row.addView(arrow);
 
@@ -423,13 +423,13 @@ public class SpacesFragment extends Fragment {
             TextView tvName = new TextView(getActivity());
             tvName.setText(name);
             tvName.setTextSize(15);
-            tvName.setTextColor(Color.parseColor("#121C2C"));
+            tvName.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk, 0xFF22262B));
             info.addView(tvName);
 
             TextView tvCount = new TextView(getActivity());
             tvCount.setText(itemCount + " 件");
             tvCount.setTextSize(11);
-            tvCount.setTextColor(Color.parseColor("#564338"));
+            tvCount.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk2, 0xFF66706A));
             info.addView(tvCount);
 
             row.addView(info);
@@ -438,7 +438,7 @@ public class SpacesFragment extends Fragment {
             TextView moreBtn = new TextView(getActivity());
             moreBtn.setText("⋮");
             moreBtn.setTextSize(16);
-            moreBtn.setTextColor(Color.parseColor("#564338"));
+            moreBtn.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk2, 0xFF66706A));
             moreBtn.setGravity(Gravity.CENTER);
             moreBtn.setPadding(dp(8), dp(8), dp(8), dp(8));
             moreBtn.setOnClickListener(v -> showSpaceContextMenu(v, id, name));
@@ -464,13 +464,13 @@ public class SpacesFragment extends Fragment {
             TextView tvName = new TextView(getActivity());
             tvName.setText(name);
             tvName.setTextSize(15);
-            tvName.setTextColor(Color.parseColor("#121C2C"));
+            tvName.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk, 0xFF22262B));
             info.addView(tvName);
 
             TextView tvCount = new TextView(getActivity());
             tvCount.setText(itemCount + " 件");
             tvCount.setTextSize(11);
-            tvCount.setTextColor(Color.parseColor("#564338"));
+            tvCount.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk2, 0xFF66706A));
             info.addView(tvCount);
 
             row.addView(info);
@@ -479,7 +479,7 @@ public class SpacesFragment extends Fragment {
             TextView moreBtn = new TextView(getActivity());
             moreBtn.setText("⋮");
             moreBtn.setTextSize(16);
-            moreBtn.setTextColor(Color.parseColor("#564338"));
+            moreBtn.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk2, 0xFF66706A));
             moreBtn.setGravity(Gravity.CENTER);
             moreBtn.setPadding(dp(8), dp(8), dp(8), dp(8));
             moreBtn.setOnClickListener(v -> showSpaceContextMenu(v, id, name));
@@ -514,7 +514,7 @@ public class SpacesFragment extends Fragment {
 
         // Vertical tree line
         View verticalLine = new View(getActivity());
-        verticalLine.setBackgroundColor(Color.parseColor("#E2E8F0"));
+        verticalLine.setBackgroundColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiLine, 0xFFE8E5DE));
         FrameLayout.LayoutParams vertLp = new FrameLayout.LayoutParams(dp(2), FrameLayout.LayoutParams.MATCH_PARENT);
         vertLp.leftMargin = dp(23);
         // For last item, don't extend to bottom
@@ -531,7 +531,7 @@ public class SpacesFragment extends Fragment {
 
         // Horizontal tree line
         View horizontalLine = new View(getActivity());
-        horizontalLine.setBackgroundColor(Color.parseColor("#E2E8F0"));
+        horizontalLine.setBackgroundColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiLine, 0xFFE8E5DE));
         FrameLayout.LayoutParams horizLp = new FrameLayout.LayoutParams(dp(14), dp(2));
         horizLp.leftMargin = dp(23);
         horizLp.topMargin = dp(23);
@@ -566,13 +566,13 @@ public class SpacesFragment extends Fragment {
         TextView tvName = new TextView(getActivity());
         tvName.setText(name);
         tvName.setTextSize(16);
-        tvName.setTextColor(Color.parseColor("#121C2C"));
+        tvName.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk, 0xFF22262B));
         info.addView(tvName);
 
         TextView tvCount = new TextView(getActivity());
         tvCount.setText(itemCount + " 件");
         tvCount.setTextSize(12);
-        tvCount.setTextColor(Color.parseColor("#564338"));
+        tvCount.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk2, 0xFF66706A));
         info.addView(tvCount);
 
         row.addView(info);
@@ -581,7 +581,7 @@ public class SpacesFragment extends Fragment {
         TextView moreBtn = new TextView(getActivity());
         moreBtn.setText("⋮");
         moreBtn.setTextSize(18);
-        moreBtn.setTextColor(Color.parseColor("#564338"));
+        moreBtn.setTextColor(com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiInk2, 0xFF66706A));
         moreBtn.setGravity(Gravity.CENTER);
         moreBtn.setPadding(dp(8), dp(8), dp(8), dp(8));
         moreBtn.setOnClickListener(v -> showSpaceContextMenu(v, id, name));
@@ -663,7 +663,7 @@ public class SpacesFragment extends Fragment {
     private View createDashedDivider() {
         android.graphics.drawable.GradientDrawable dash = new android.graphics.drawable.GradientDrawable();
         dash.setShape(android.graphics.drawable.GradientDrawable.RECTANGLE);
-        dash.setStroke(dp(1), Color.parseColor("#E2E8F0"), dp(6), dp(4));
+        dash.setStroke(dp(1), com.jiashouna.app.utils.ThemeManager.color(requireActivity(), R.attr.uiLine, 0xFFE8E5DE), dp(6), dp(4));
         dash.setColor(Color.TRANSPARENT);
 
         View divider = new View(getActivity());

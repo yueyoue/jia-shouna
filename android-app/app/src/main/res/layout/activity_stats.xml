@@ -2,14 +2,14 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="?attr/uiBg"
     android:orientation="vertical">
 
     <!-- Top Bar -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="52dp"
-        android:background="@color/white"
+        android:background="?attr/uiSurface"
         android:elevation="2dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -22,7 +22,7 @@
             android:layout_height="36dp"
             android:gravity="center"
             android:text="←"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/uiInk"
             android:textSize="20sp" />
 
         <TextView
@@ -30,7 +30,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="📊 数据统计"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/uiInk"
             android:textSize="16sp"
             android:textStyle="bold" />
     </LinearLayout>

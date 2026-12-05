@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="8dp"
-    android:background="@drawable/bg_reminder_card_warm"
+    android:background="@drawable/ui_card"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:padding="14dp">
@@ -12,7 +12,7 @@
         android:id="@+id/tv_icon"
         android:layout_width="36dp"
         android:layout_height="36dp"
-        android:background="@drawable/bg_circle_warm"
+        android:background="@drawable/ui_icon_primary"
         android:gravity="center"
         android:text="⏰"
         android:textSize="18sp" />
@@ -28,7 +28,7 @@
             android:id="@+id/tv_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/uiInk"
             android:textSize="14sp"
             android:textStyle="bold" />
 
@@ -37,7 +37,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/uiInk2"
             android:textSize="12sp" />
 
         <TextView
@@ -45,7 +45,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:textColor="@color/text_hint"
+            android:textColor="?attr/uiInk3"
             android:textSize="11sp" />
     </LinearLayout>
 
@@ -53,11 +53,11 @@
         android:id="@+id/btn_action"
         android:layout_width="wrap_content"
         android:layout_height="32dp"
-        android:background="@drawable/bg_tag_warm"
+        android:background="@drawable/ui_tag_primary"
         android:gravity="center"
         android:paddingStart="12dp"
         android:paddingEnd="12dp"
         android:text="处理"
-        android:textColor="@color/primary"
+        android:textColor="?attr/uiPrimary"
         android:textSize="12sp" />
 </LinearLayout>

@@ -1,11 +1,149 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="AppTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
-        <item name="colorPrimary">@color/primary</item>
-        <item name="colorPrimaryDark">@color/primary_dark</item>
-        <item name="colorAccent">@color/primary</item>
-        <item name="android:windowBackground">@color/background</item>
-        <item name="android:statusBarColor">@color/background</item>
+    <!-- 公共主题设置：5 套配色只覆盖 ui* 语义属性 -->
+    <style name="UiThemeBase" parent="Theme.MaterialComponents.Light.NoActionBar">
         <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">?attr/uiBg</item>
+        <item name="android:colorBackground">?attr/uiBg</item>
+        <item name="colorSurface">?attr/uiSurface</item>
+        <item name="colorControlActivated">?attr/uiPrimary</item>
+        <item name="colorControlNormal">?attr/uiInk3</item>
+        <item name="android:textColorPrimary">?attr/uiInk</item>
+        <item name="android:textColorSecondary">?attr/uiInk2</item>
+        <item name="android:textColorHint">?attr/uiInk3</item>
+        <item name="uiClay">@color/ui_clay</item>
+        <item name="uiClaySoft">@color/ui_clay_soft</item>
+        <item name="uiClayLine">@color/ui_clay_line</item>
+        <item name="uiAmber">@color/ui_amber</item>
+        <item name="uiAmberSoft">@color/ui_amber_soft</item>
+        <item name="uiShadow">@color/ui_shadow</item>
+        <item name="uiSurface">@color/ui_surface</item>
+    </style>
+
+    <!-- 1. 暖森绿（默认） -->
+    <style name="AppTheme" parent="UiThemeBase">
+        <item name="colorPrimary">@color/sage_primary</item>
+        <item name="colorPrimaryDark">@color/sage_primary_deep</item>
+        <item name="colorAccent">@color/sage_primary</item>
+        <item name="android:statusBarColor">@color/sage_bg</item>
+        <item name="uiBg">@color/sage_bg</item>
+        <item name="uiSurfaceSoft">@color/sage_surface_soft</item>
+        <item name="uiInk">@color/sage_ink</item>
+        <item name="uiInk2">@color/sage_ink2</item>
+        <item name="uiInk3">@color/sage_ink3</item>
+        <item name="uiPrimary">@color/sage_primary</item>
+        <item name="uiPrimaryDeep">@color/sage_primary_deep</item>
+        <item name="uiPrimarySoft">@color/sage_primary_soft</item>
+        <item name="uiPrimaryDot">@color/sage_primary_dot</item>
+        <item name="uiPrimaryGlow">@color/sage_primary_glow</item>
+        <item name="uiPrimaryLine">@color/sage_primary_line</item>
+        <item name="uiLine">@color/sage_line</item>
+        <item name="uiSpace1Bg">@color/space1_bg_sage</item><item name="uiSpace1Fg">@color/space1_fg_sage</item>
+        <item name="uiSpace2Bg">@color/space2_bg_sage</item><item name="uiSpace2Fg">@color/space2_fg_sage</item>
+        <item name="uiSpace3Bg">@color/space3_bg_sage</item><item name="uiSpace3Fg">@color/space3_fg_sage</item>
+    </style>
+
+    <!-- 2. 陶土奶油 -->
+    <style name="AppTheme.Terra" parent="UiThemeBase">
+        <item name="colorPrimary">@color/terra_primary</item>
+        <item name="colorPrimaryDark">@color/terra_primary_deep</item>
+        <item name="colorAccent">@color/terra_primary</item>
+        <item name="android:statusBarColor">@color/terra_bg</item>
+        <item name="uiBg">@color/terra_bg</item>
+        <item name="uiSurfaceSoft">@color/terra_surface_soft</item>
+        <item name="uiInk">@color/terra_ink</item>
+        <item name="uiInk2">@color/terra_ink2</item>
+        <item name="uiInk3">@color/terra_ink3</item>
+        <item name="uiPrimary">@color/terra_primary</item>
+        <item name="uiPrimaryDeep">@color/terra_primary_deep</item>
+        <item name="uiPrimarySoft">@color/terra_primary_soft</item>
+        <item name="uiPrimaryDot">@color/terra_primary_dot</item>
+        <item name="uiPrimaryGlow">@color/terra_primary_glow</item>
+        <item name="uiPrimaryLine">@color/terra_primary_line</item>
+        <item name="uiLine">@color/terra_line</item>
+        <item name="uiSpace1Bg">@color/space1_bg_terra</item><item name="uiSpace1Fg">@color/space1_fg_terra</item>
+        <item name="uiSpace2Bg">@color/space2_bg_terra</item><item name="uiSpace2Fg">@color/space2_fg_terra</item>
+        <item name="uiSpace3Bg">@color/space3_bg_terra</item><item name="uiSpace3Fg">@color/space3_fg_terra</item>
+    </style>
+
+    <!-- 3. 雾海蓝 -->
+    <style name="AppTheme.Ocean" parent="UiThemeBase">
+        <item name="colorPrimary">@color/ocean_primary</item>
+        <item name="colorPrimaryDark">@color/ocean_primary_deep</item>
+        <item name="colorAccent">@color/ocean_primary</item>
+        <item name="android:statusBarColor">@color/ocean_bg</item>
+        <item name="uiBg">@color/ocean_bg</item>
+        <item name="uiSurfaceSoft">@color/ocean_surface_soft</item>
+        <item name="uiInk">@color/ocean_ink</item>
+        <item name="uiInk2">@color/ocean_ink2</item>
+        <item name="uiInk3">@color/ocean_ink3</item>
+        <item name="uiPrimary">@color/ocean_primary</item>
+        <item name="uiPrimaryDeep">@color/ocean_primary_deep</item>
+        <item name="uiPrimarySoft">@color/ocean_primary_soft</item>
+        <item name="uiPrimaryDot">@color/ocean_primary_dot</item>
+        <item name="uiPrimaryGlow">@color/ocean_primary_glow</item>
+        <item name="uiPrimaryLine">@color/ocean_primary_line</item>
+        <item name="uiLine">@color/ocean_line</item>
+        <item name="uiSpace1Bg">@color/space1_bg_ocean</item><item name="uiSpace1Fg">@color/space1_fg_ocean</item>
+        <item name="uiSpace2Bg">@color/space2_bg_ocean</item><item name="uiSpace2Fg">@color/space2_fg_ocean</item>
+        <item name="uiSpace3Bg">@color/space3_bg_ocean</item><item name="uiSpace3Fg">@color/space3_fg_ocean</item>
+    </style>
+
+    <!-- 4. 紫藤灰 -->
+    <style name="AppTheme.Lilac" parent="UiThemeBase">
+        <item name="colorPrimary">@color/lilac_primary</item>
+        <item name="colorPrimaryDark">@color/lilac_primary_deep</item>
+        <item name="colorAccent">@color/lilac_primary</item>
+        <item name="android:statusBarColor">@color/lilac_bg</item>
+        <item name="uiBg">@color/lilac_bg</item>
+        <item name="uiSurfaceSoft">@color/lilac_surface_soft</item>
+        <item name="uiInk">@color/lilac_ink</item>
+        <item name="uiInk2">@color/lilac_ink2</item>
+        <item name="uiInk3">@color/lilac_ink3</item>
+        <item name="uiPrimary">@color/lilac_primary</item>
+        <item name="uiPrimaryDeep">@color/lilac_primary_deep</item>
+        <item name="uiPrimarySoft">@color/lilac_primary_soft</item>
+        <item name="uiPrimaryDot">@color/lilac_primary_dot</item>
+        <item name="uiPrimaryGlow">@color/lilac_primary_glow</item>
+        <item name="uiPrimaryLine">@color/lilac_primary_line</item>
+        <item name="uiLine">@color/lilac_line</item>
+        <item name="uiSpace1Bg">@color/space1_bg_lilac</item><item name="uiSpace1Fg">@color/space1_fg_lilac</item>
+        <item name="uiSpace2Bg">@color/space2_bg_lilac</item><item name="uiSpace2Fg">@color/space2_fg_lilac</item>
+        <item name="uiSpace3Bg">@color/space3_bg_lilac</item><item name="uiSpace3Fg">@color/space3_fg_lilac</item>
+    </style>
+
+    <!-- 5. 暖金奶油 -->
+    <style name="AppTheme.Honey" parent="UiThemeBase">
+        <item name="colorPrimary">@color/honey_primary</item>
+        <item name="colorPrimaryDark">@color/honey_primary_deep</item>
+        <item name="colorAccent">@color/honey_primary</item>
+        <item name="android:statusBarColor">@color/honey_bg</item>
+        <item name="uiBg">@color/honey_bg</item>
+        <item name="uiSurfaceSoft">@color/honey_surface_soft</item>
+        <item name="uiInk">@color/honey_ink</item>
+        <item name="uiInk2">@color/honey_ink2</item>
+        <item name="uiInk3">@color/honey_ink3</item>
+        <item name="uiPrimary">@color/honey_primary</item>
+        <item name="uiPrimaryDeep">@color/honey_primary_deep</item>
+        <item name="uiPrimarySoft">@color/honey_primary_soft</item>
+        <item name="uiPrimaryDot">@color/honey_primary_dot</item>
+        <item name="uiPrimaryGlow">@color/honey_primary_glow</item>
+        <item name="uiPrimaryLine">@color/honey_primary_line</item>
+        <item name="uiLine">@color/honey_line</item>
+        <item name="uiSpace1Bg">@color/space1_bg_honey</item><item name="uiSpace1Fg">@color/space1_fg_honey</item>
+        <item name="uiSpace2Bg">@color/space2_bg_honey</item><item name="uiSpace2Fg">@color/space2_fg_honey</item>
+        <item name="uiSpace3Bg">@color/space3_bg_honey</item><item name="uiSpace3Fg">@color/space3_fg_honey</item>
+    </style>
+
+    <style name="NavText" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- 图片查看页保留深色，但同样接入应用主题色 -->
+    <style name="ImageViewerTheme" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">@color/sage_primary</item>
+        <item name="android:windowBackground">#FF121212</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

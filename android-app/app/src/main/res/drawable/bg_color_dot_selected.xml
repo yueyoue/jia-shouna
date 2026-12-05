@@ -7,7 +7,7 @@
         android:right="-4dp"
         android:top="-4dp">
         <shape android:shape="oval">
-            <stroke android:width="2dp" android:color="#9B4500" />
+            <stroke android:width="2dp" android:color="?attr/uiPrimary" />
             <solid android:color="@android:color/transparent" />
         </shape>
     </item>

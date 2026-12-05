@@ -26,7 +26,7 @@ import com.jiashouna.app.ui.BarcodeScanActivity;
 import java.io.*;
 import java.util.*;
 
-public class AddItemActivity extends AppCompatActivity {
+public class AddItemActivity extends BaseActivity {
     private EditText etName, etBarcode, etBrand, etSpec, etManufacturer, etQuantity, etExpiryDays, etPrice, etNote, etThreshold;
     private Spinner etUnit;
     private EditText etPurchaseDate;
@@ -75,6 +75,7 @@ public class AddItemActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_item);
+        applyDotBackground(); // 原型点阵背景
 
         localDb = new LocalDb(this);
 
@@ -321,10 +322,10 @@ public class AddItemActivity extends AppCompatActivity {
         tabPhoto.setBackgroundResource(R.drawable.bg_tab_inactive_glass);
         tabManual.setBackgroundResource(R.drawable.bg_tab_inactive_glass);
         tabAi.setBackgroundResource(R.drawable.bg_tab_inactive_glass);
-        tabScan.setTextColor(Color.parseColor("#564338"));
-        tabPhoto.setTextColor(Color.parseColor("#564338"));
-        tabManual.setTextColor(Color.parseColor("#564338"));
-        tabAi.setTextColor(Color.parseColor("#564338"));
+        tabScan.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk2, 0xFF66706A));
+        tabPhoto.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk2, 0xFF66706A));
+        tabManual.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk2, 0xFF66706A));
+        tabAi.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk2, 0xFF66706A));
         tabScan.setTypeface(null, android.graphics.Typeface.NORMAL);
         tabPhoto.setTypeface(null, android.graphics.Typeface.NORMAL);
         tabManual.setTypeface(null, android.graphics.Typeface.NORMAL);
@@ -333,7 +334,7 @@ public class AddItemActivity extends AppCompatActivity {
         switch (mode) {
             case "scan":
                 tabScan.setBackgroundResource(R.drawable.bg_tab_active_filled);
-                tabScan.setTextColor(Color.parseColor("#FFFFFF"));
+                tabScan.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiSurface, 0xFFFFFFFF));
                 tabScan.setTypeface(null, android.graphics.Typeface.BOLD);
                 scanContainer.setVisibility(View.VISIBLE);
                 tvScanHint.setText("点击下方按钮开始扫码识别条形码");
@@ -342,7 +343,7 @@ public class AddItemActivity extends AppCompatActivity {
                 break;
             case "photo":
                 tabPhoto.setBackgroundResource(R.drawable.bg_tab_active_filled);
-                tabPhoto.setTextColor(Color.parseColor("#FFFFFF"));
+                tabPhoto.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiSurface, 0xFFFFFFFF));
                 tabPhoto.setTypeface(null, android.graphics.Typeface.BOLD);
                 scanContainer.setVisibility(View.VISIBLE);
                 tvScanHint.setText("拍照识别物品,自动填充信息");
@@ -351,13 +352,13 @@ public class AddItemActivity extends AppCompatActivity {
                 break;
             case "manual":
                 tabManual.setBackgroundResource(R.drawable.bg_tab_active_filled);
-                tabManual.setTextColor(Color.parseColor("#FFFFFF"));
+                tabManual.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiSurface, 0xFFFFFFFF));
                 tabManual.setTypeface(null, android.graphics.Typeface.BOLD);
                 scanContainer.setVisibility(View.GONE);
                 break;
             case "ai":
                 tabAi.setBackgroundResource(R.drawable.bg_tab_active_filled);
-                tabAi.setTextColor(Color.parseColor("#FFFFFF"));
+                tabAi.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiSurface, 0xFFFFFFFF));
                 tabAi.setTypeface(null, android.graphics.Typeface.BOLD);
                 scanContainer.setVisibility(View.VISIBLE);
                 tvScanHint.setText("AI 智能识别:拍照自动提取物品信息");
@@ -633,7 +634,7 @@ public class AddItemActivity extends AppCompatActivity {
             TextView tvSummary = new TextView(this);
             tvSummary.setText("识别置信度: " + String.format(Locale.getDefault(), "%.0f%%", confidence * 100));
             tvSummary.setTextSize(13);
-            tvSummary.setTextColor(0xFF718096);
+            tvSummary.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk2, 0xFF66706A));
             tvSummary.setPadding(0, 0, 0, dp(12));
             dialogLayout.addView(tvSummary);
 
@@ -701,7 +702,7 @@ public class AddItemActivity extends AppCompatActivity {
             cbAll.setText("全选");
             cbAll.setChecked(true);
             cbAll.setTextSize(13);
-            cbAll.setTextColor(0xFF4A90D9);
+            cbAll.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiPrimary, 0xFF2F6B5F));
             cbAll.setOnCheckedChangeListener((btn, checked) -> {
                 for (android.widget.CheckBox cb : checkBoxes) cb.setChecked(checked);
             });
@@ -1274,7 +1275,7 @@ public class AddItemActivity extends AppCompatActivity {
                 if (!storageTip.isEmpty()) { android.widget.CheckBox c = new android.widget.CheckBox(this); c.setText("存放建议: " + finalStorageTip); c.setChecked(etNote.getText().toString().trim().isEmpty()); c.setTextSize(14); dialogLayout2.addView(c); cbs.add(c); } else if (!itemFunc.isEmpty()) { android.widget.CheckBox c = new android.widget.CheckBox(this); c.setText("功能: " + itemFunc); c.setChecked(etNote.getText().toString().trim().isEmpty()); c.setTextSize(14); dialogLayout2.addView(c); cbs.add(c); }
 
                 android.widget.CheckBox cbAll2 = new android.widget.CheckBox(this);
-                cbAll2.setText("全选"); cbAll2.setChecked(true); cbAll2.setTextSize(13); cbAll2.setTextColor(0xFF4A90D9);
+                cbAll2.setText("全选"); cbAll2.setChecked(true); cbAll2.setTextSize(13); cbAll2.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiPrimary, 0xFF2F6B5F));
                 cbAll2.setOnCheckedChangeListener((btn, checked) -> { for (android.widget.CheckBox c : cbs) c.setChecked(checked); });
                 dialogLayout2.addView(cbAll2, 1);
 
@@ -1687,7 +1688,7 @@ public class AddItemActivity extends AppCompatActivity {
             TextView tv = new TextView(this);
             tv.setText(tag + " ✕");
             tv.setTextSize(12);
-            tv.setTextColor(Color.parseColor("#5B9FED"));
+            tv.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiPrimary, 0xFF2F6B5F));
             tv.setBackgroundResource(R.drawable.bg_tag_blue);
             tv.setPadding(dp(12), dp(4), dp(12), dp(4));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
@@ -1770,7 +1771,7 @@ public class AddItemActivity extends AppCompatActivity {
                         TextView tvTitle = new TextView(AddItemActivity.this);
                         tvTitle.setText("💡 推荐存放位置");
                         tvTitle.setTextSize(11);
-                        tvTitle.setTextColor(0xFF718096);
+                        tvTitle.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk2, 0xFF66706A));
                         tvTitle.setPadding(0, dp(4), 0, dp(4));
                         layoutRecommend.addView(tvTitle);
 
@@ -1789,8 +1790,8 @@ public class AddItemActivity extends AppCompatActivity {
                             row.setPadding(dp(10), dp(8), dp(10), dp(8));
                             android.graphics.drawable.GradientDrawable rowBg = new android.graphics.drawable.GradientDrawable();
                             rowBg.setCornerRadius(dp(8));
-                            rowBg.setColor(0xFFFFFAF0);
-                            rowBg.setStroke(dp(1), 0xFFFFD3B0);
+                            rowBg.setColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiAmberSoft, 0xFFFCF3E7));
+                            rowBg.setStroke(dp(1), com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiClaySoft, 0xFFFBEDE6));
                             row.setBackground(rowBg);
                             LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
                                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -1806,14 +1807,14 @@ public class AddItemActivity extends AppCompatActivity {
                             TextView tvName = new TextView(AddItemActivity.this);
                             tvName.setText("📍 " + spaceName);
                             tvName.setTextSize(13);
-                            tvName.setTextColor(0xFF2D3748);
+                            tvName.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk, 0xFF22262B));
                             tvName.setTypeface(null, android.graphics.Typeface.BOLD);
                             info.addView(tvName);
 
                             TextView tvReason = new TextView(AddItemActivity.this);
                             tvReason.setText(reason + " (" + count + "件)");
                             tvReason.setTextSize(11);
-                            tvReason.setTextColor(0xFFA0AEC0);
+                            tvReason.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk3, 0xFF6E746E));
                             info.addView(tvReason);
 
                             row.addView(info);
@@ -1822,7 +1823,7 @@ public class AddItemActivity extends AppCompatActivity {
                             TextView btnUse = new TextView(AddItemActivity.this);
                             btnUse.setText("使用");
                             btnUse.setTextSize(12);
-                            btnUse.setTextColor(0xFFC48F4E);
+                            btnUse.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiPrimary, 0xFF2F6B5F));
                             btnUse.setTypeface(null, android.graphics.Typeface.BOLD);
                             btnUse.setPadding(dp(12), dp(6), dp(12), dp(6));
                             row.addView(btnUse);
@@ -1947,13 +1948,13 @@ public class AddItemActivity extends AppCompatActivity {
                 // 检查是否已过期或即将过期
                 long daysLeft = (expiryMillis - System.currentTimeMillis()) / (24 * 60 * 60 * 1000);
                 if (daysLeft < 0) {
-                    tvExpiryDateAuto.setTextColor(Color.parseColor("#F56565"));
+                    tvExpiryDateAuto.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiClay, 0xFF9E4A32));
                     tvExpiryDateAuto.setText(expiryStr + " (已过期" + Math.abs(daysLeft) + "天)");
                 } else if (daysLeft <= 7) {
-                    tvExpiryDateAuto.setTextColor(Color.parseColor("#ED8936"));
+                    tvExpiryDateAuto.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiAmber, 0xFF8A5A2B));
                     tvExpiryDateAuto.setText(expiryStr + " (还剩" + daysLeft + "天)");
                 } else {
-                    tvExpiryDateAuto.setTextColor(Color.parseColor("#2D3748"));
+                    tvExpiryDateAuto.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk, 0xFF22262B));
                 }
             }
         } catch (Exception e) {
@@ -2233,7 +2234,7 @@ public class AddItemActivity extends AppCompatActivity {
         TextView tvHint = new TextView(this);
         tvHint.setText("已发现库中存在相同物品：");
         tvHint.setTextSize(14);
-        tvHint.setTextColor(0xFF2D3748);
+        tvHint.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk, 0xFF22262B));
         tvHint.setPadding(0, 0, 0, dp(12));
         dialogLayout.addView(tvHint);
 
@@ -2252,8 +2253,8 @@ public class AddItemActivity extends AppCompatActivity {
             row.setPadding(dp(12), dp(10), dp(12), dp(10));
             android.graphics.drawable.GradientDrawable rowBg = new android.graphics.drawable.GradientDrawable();
             rowBg.setCornerRadius(dp(8));
-            rowBg.setColor(0xFFFFFAF0);
-            rowBg.setStroke(dp(1), 0xFFFFD3B0);
+            rowBg.setColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiAmberSoft, 0xFFFCF3E7));
+            rowBg.setStroke(dp(1), com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiClaySoft, 0xFFFBEDE6));
             row.setBackground(rowBg);
             LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -2266,14 +2267,14 @@ public class AddItemActivity extends AppCompatActivity {
             TextView tvInfo = new TextView(this);
             tvInfo.setText(info);
             tvInfo.setTextSize(13);
-            tvInfo.setTextColor(0xFF2D3748);
+            tvInfo.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk, 0xFF22262B));
             tvInfo.setTypeface(null, android.graphics.Typeface.BOLD);
             row.addView(tvInfo);
 
             TextView tvDetail = new TextView(this);
             tvDetail.setText("库存: " + (int) qty + " " + unit + "  \u2502  位置: " + spaceDisplay);
             tvDetail.setTextSize(12);
-            tvDetail.setTextColor(0xFF718096);
+            tvDetail.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk2, 0xFF66706A));
             LinearLayout.LayoutParams detailLp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
             detailLp.topMargin = dp(4);
@@ -2287,7 +2288,7 @@ public class AddItemActivity extends AppCompatActivity {
         TextView tvOptions = new TextView(this);
         tvOptions.setText("\n请选择处理方式：");
         tvOptions.setTextSize(13);
-        tvOptions.setTextColor(0xFF718096);
+        tvOptions.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk2, 0xFF66706A));
         tvOptions.setPadding(0, dp(8), 0, 0);
         dialogLayout.addView(tvOptions);
 
@@ -2603,7 +2604,7 @@ public class AddItemActivity extends AppCompatActivity {
         etNote.setText("");
         tvExpiryDateAuto.setText("");
         tvExpiryDateAuto.setHint("输入生产日期和保质期后自动计算");
-        tvExpiryDateAuto.setTextColor(Color.parseColor("#2D3748"));
+        tvExpiryDateAuto.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk, 0xFF22262B));
         swPrivate.setChecked(false);
         duplicateChecked = false; // 重置重复检查标记
 
@@ -3093,8 +3094,8 @@ public class AddItemActivity extends AppCompatActivity {
             card.setOrientation(LinearLayout.VERTICAL);
             android.graphics.drawable.GradientDrawable cardBg = new android.graphics.drawable.GradientDrawable();
             cardBg.setCornerRadius(dp(12));
-            cardBg.setColor(0xFFF7FAFC);
-            cardBg.setStroke(dp(2), 0xFFE2E8F0);
+            cardBg.setColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiSurfaceSoft, 0xFFF1EFE9));
+            cardBg.setStroke(dp(2), com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiLine, 0xFFE8E5DE));
             card.setBackground(cardBg);
             card.setClipToOutline(true);
 
@@ -3144,8 +3145,8 @@ public class AddItemActivity extends AppCompatActivity {
                             String cover = item.has("cover_image") && !item.get("cover_image").isJsonNull() ? item.get("cover_image").getAsString() : "";
                             if (!cover.isEmpty()) {
                                 try { com.bumptech.glide.Glide.with(this).load(cover).centerCrop().into(img); } catch (Exception ignored) {}
-                            } else { img.setBackgroundColor(0xFFEDF2F7); }
-                        } else { img.setBackgroundColor(0xFFEDF2F7); }
+                            } else { img.setBackgroundColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiSurfaceSoft, 0xFFF1EFE9)); }
+                        } else { img.setBackgroundColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiSurfaceSoft, 0xFFF1EFE9)); }
                         if (col == 0) ((LinearLayout.LayoutParams) img.getLayoutParams()).rightMargin = dp(1);
                         if (row == 0) ((LinearLayout.LayoutParams) img.getLayoutParams()).bottomMargin = dp(1);
                         gridRow.addView(img);
@@ -3159,7 +3160,7 @@ public class AddItemActivity extends AppCompatActivity {
                 ph.setLayoutParams(new android.widget.FrameLayout.LayoutParams(
                     android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
                     android.widget.FrameLayout.LayoutParams.MATCH_PARENT));
-                ph.setBackgroundColor(0xFFEDF2F7);
+                ph.setBackgroundColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiSurfaceSoft, 0xFFF1EFE9));
                 coverContainer.addView(ph);
             }
 
@@ -3190,7 +3191,7 @@ public class AddItemActivity extends AppCompatActivity {
             tvCheck.setGravity(Gravity.CENTER);
             android.graphics.drawable.GradientDrawable checkBg = new android.graphics.drawable.GradientDrawable();
             checkBg.setShape(android.graphics.drawable.GradientDrawable.OVAL);
-            checkBg.setColor(0xFF38A169);
+            checkBg.setColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiPrimary, 0xFF2F6B5F));
             tvCheck.setBackground(checkBg);
             android.widget.FrameLayout.LayoutParams checkLp = new android.widget.FrameLayout.LayoutParams(dp(28), dp(28));
             checkLp.gravity = Gravity.TOP | Gravity.END;
@@ -3209,7 +3210,7 @@ public class AddItemActivity extends AppCompatActivity {
             TextView tvName = new TextView(this);
             tvName.setText(name);
             tvName.setTextSize(13);
-            tvName.setTextColor(0xFF2D3748);
+            tvName.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk, 0xFF22262B));
             tvName.setTypeface(null, android.graphics.Typeface.BOLD);
             tvName.setMaxLines(1);
             tvName.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -3218,7 +3219,7 @@ public class AddItemActivity extends AppCompatActivity {
                 TextView tvSeason = new TextView(this);
                 tvSeason.setText(season);
                 tvSeason.setTextSize(11);
-                tvSeason.setTextColor(0xFF718096);
+                tvSeason.setTextColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk2, 0xFF66706A));
                 LinearLayout.LayoutParams seasonLp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
                 seasonLp.topMargin = dp(2);
@@ -3245,7 +3246,7 @@ public class AddItemActivity extends AppCompatActivity {
         btnConfirm.setEnabled(false);
         android.graphics.drawable.GradientDrawable confirmBg = new android.graphics.drawable.GradientDrawable();
         confirmBg.setCornerRadius(dp(24));
-        confirmBg.setColor(0xFFCBD5E0);
+        confirmBg.setColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiInk3, 0xFF6E746E));
         btnConfirm.setBackground(confirmBg);
         btnConfirm.setPadding(dp(32), dp(10), dp(32), dp(10));
         btnBar.addView(btnConfirm);
@@ -3266,8 +3267,8 @@ public class AddItemActivity extends AppCompatActivity {
                 // 清除所有选中状态
                 for (LinearLayout c : cardViews) {
                     android.graphics.drawable.GradientDrawable bg = (android.graphics.drawable.GradientDrawable) c.getBackground();
-                    bg.setStroke(dp(2), 0xFFE2E8F0);
-                    bg.setColor(0xFFF7FAFC);
+                    bg.setStroke(dp(2), com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiLine, 0xFFE8E5DE));
+                    bg.setColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiSurfaceSoft, 0xFFF1EFE9));
                     android.widget.FrameLayout cover = (android.widget.FrameLayout) c.getChildAt(0);
                     for (int k = 0; k < cover.getChildCount(); k++) {
                         View child = cover.getChildAt(k);
@@ -3278,8 +3279,8 @@ public class AddItemActivity extends AppCompatActivity {
                 }
                 // 设置当前卡片为选中
                 android.graphics.drawable.GradientDrawable bg = (android.graphics.drawable.GradientDrawable) v.getBackground();
-                bg.setStroke(dp(3), 0xFF38A169);
-                bg.setColor(0xFFF0FFF4);
+                bg.setStroke(dp(3), com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiPrimary, 0xFF2F6B5F));
+                bg.setColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiPrimarySoft, 0xFFE7F0EA));
                 android.widget.FrameLayout cover = (android.widget.FrameLayout) ((LinearLayout) v).getChildAt(0);
                 for (int k = 0; k < cover.getChildCount(); k++) {
                     View child = cover.getChildAt(k);
@@ -3291,7 +3292,7 @@ public class AddItemActivity extends AppCompatActivity {
                 selectedOutfitName[0] = outfitNames.get(idx);
                 // 启用确认按钮
                 btnConfirm.setEnabled(true);
-                confirmBg.setColor(0xFF38A169);
+                confirmBg.setColor(com.jiashouna.app.utils.ThemeManager.color(this, R.attr.uiPrimary, 0xFF2F6B5F));
             });
         }
 

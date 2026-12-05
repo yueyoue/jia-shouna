@@ -14,7 +14,7 @@ import com.jiashouna.app.App;
 import com.jiashouna.app.R;
 import com.jiashouna.app.api.ApiClient;
 
-public class RegisterActivity extends AppCompatActivity {
+public class RegisterActivity extends BaseActivity {
     private EditText etUsername, etPassword, etConfirmPassword;
     private CheckBox cbTerms;
     private Button btnRegister;

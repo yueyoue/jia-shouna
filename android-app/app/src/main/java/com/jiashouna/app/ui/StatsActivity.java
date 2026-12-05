@@ -14,7 +14,7 @@ import com.jiashouna.app.R;
 import com.jiashouna.app.api.ApiClient;
 import java.util.*;
 
-public class StatsActivity extends AppCompatActivity {
+public class StatsActivity extends BaseActivity {
     private LinearLayout layoutOverview, layoutCategory, layoutSpace, layoutExpiring, layoutLowStock;
     private ProgressBar progress;
     private int houseId;

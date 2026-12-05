@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="?attr/uiBg"
     android:fillViewport="true">
 
     <LinearLayout
@@ -31,7 +31,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:text="欢迎回来"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/uiInk"
             android:textSize="22sp"
             android:textStyle="bold" />
 
@@ -40,7 +40,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="家收纳 Home Storage"
-            android:textColor="@color/primary"
+            android:textColor="?attr/uiPrimary"
             android:textSize="14sp" />
 
         <!-- 表单卡片 白圆角24dp -->
@@ -58,7 +58,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="用户名 / 手机号"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/uiInk2"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -75,8 +75,8 @@
                 android:paddingStart="14dp"
                 android:paddingEnd="14dp"
                 android:singleLine="true"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_hint"
+                android:textColor="?attr/uiInk"
+                android:textColorHint="?attr/uiInk3"
                 android:textSize="14sp" />
 
             <!-- 密码 -->
@@ -85,7 +85,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="密码"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/uiInk2"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -102,8 +102,8 @@
                 android:paddingStart="14dp"
                 android:paddingEnd="14dp"
                 android:singleLine="true"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_hint"
+                android:textColor="?attr/uiInk"
+                android:textColorHint="?attr/uiInk3"
                 android:textSize="14sp" />
 
             <!-- 忘记密码 -->
@@ -120,7 +120,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="忘记密码？"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/uiInk2"
                     android:textSize="12sp" />
             </LinearLayout>
 
@@ -132,7 +132,7 @@
                 android:layout_marginTop="20dp"
                 android:background="@drawable/bg_button_primary_warm"
                 android:text="立即登录"
-                android:textColor="@color/white"
+                android:textColor="?attr/uiSurface"
                 android:textSize="16sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -146,7 +146,7 @@
             android:gravity="center"
             android:padding="8dp"
             android:text="还没有账号？ 立即注册"
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/uiInk2"
             android:textSize="14sp" />
 
         <!-- 分隔线 -->
@@ -161,7 +161,7 @@
                 android:layout_width="0dp"
                 android:layout_height="1dp"
                 android:layout_weight="1"
-                android:background="@color/border" />
+                android:background="?attr/uiLine" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -169,14 +169,14 @@
                 android:layout_marginStart="16dp"
                 android:layout_marginEnd="16dp"
                 android:text="更多登录方式"
-                android:textColor="@color/text_hint"
+                android:textColor="?attr/uiInk3"
                 android:textSize="12sp" />
 
             <View
                 android:layout_width="0dp"
                 android:layout_height="1dp"
                 android:layout_weight="1"
-                android:background="@color/border" />
+                android:background="?attr/uiLine" />
         </LinearLayout>
 
         <!-- 微信登录 -->
@@ -202,7 +202,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:text="微信登录"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/uiInk2"
                 android:textSize="12sp" />
         </LinearLayout>
 
@@ -213,7 +213,7 @@
             android:layout_marginTop="28dp"
             android:gravity="center"
             android:text="登录即代表您已同意 服务协议 和 隐私政策"
-            android:textColor="@color/text_hint"
+            android:textColor="?attr/uiInk3"
             android:textSize="11sp" />
     </LinearLayout>
 </ScrollView>

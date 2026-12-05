@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="?attr/uiBg"
     android:fillViewport="true">
 
     <LinearLayout
@@ -31,7 +31,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:text="加入家收纳"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/uiInk"
             android:textSize="22sp"
             android:textStyle="bold" />
 
@@ -40,7 +40,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:text="开启智慧收纳生活"
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/uiInk2"
             android:textSize="14sp" />
 
         <!-- 注册表单卡片 -->
@@ -58,7 +58,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="用户名"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/uiInk2"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -75,8 +75,8 @@
                 android:paddingStart="14dp"
                 android:paddingEnd="14dp"
                 android:singleLine="true"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_hint"
+                android:textColor="?attr/uiInk"
+                android:textColorHint="?attr/uiInk3"
                 android:textSize="14sp" />
 
             <!-- 设置密码 -->
@@ -85,7 +85,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="设置密码"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/uiInk2"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -102,8 +102,8 @@
                 android:paddingStart="14dp"
                 android:paddingEnd="14dp"
                 android:singleLine="true"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_hint"
+                android:textColor="?attr/uiInk"
+                android:textColorHint="?attr/uiInk3"
                 android:textSize="14sp" />
 
             <!-- 确认密码 -->
@@ -112,7 +112,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="确认密码"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/uiInk2"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -129,8 +129,8 @@
                 android:paddingStart="14dp"
                 android:paddingEnd="14dp"
                 android:singleLine="true"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_hint"
+                android:textColor="?attr/uiInk"
+                android:textColorHint="?attr/uiInk3"
                 android:textSize="14sp" />
 
             <!-- 勾选协议 -->
@@ -145,14 +145,14 @@
                     android:id="@+id/cb_terms"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:buttonTint="@color/primary" />
+                    android:buttonTint="?attr/uiPrimary" />
 
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="我已阅读并同意《用户协议》与《隐私政策》"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/uiInk2"
                     android:textSize="12sp" />
             </LinearLayout>
 
@@ -164,7 +164,7 @@
                 android:layout_marginTop="20dp"
                 android:background="@drawable/bg_button_primary_warm"
                 android:text="注册并开启"
-                android:textColor="@color/white"
+                android:textColor="?attr/uiSurface"
                 android:textSize="16sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -178,7 +178,7 @@
             android:gravity="center"
             android:padding="8dp"
             android:text="已有账号？ 立即登录"
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/uiInk2"
             android:textSize="14sp" />
 
         <!-- 底部三功能标签 -->
@@ -210,7 +210,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:text="多房源管理"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/uiInk2"
                     android:textSize="12sp" />
             </LinearLayout>
 
@@ -235,7 +235,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:text="视觉化清单"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/uiInk2"
                     android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
@@ -247,7 +247,7 @@
             android:layout_marginTop="28dp"
             android:gravity="center"
             android:text="© 2024 家收纳 Home Storage · 为家创造秩序"
-            android:textColor="@color/text_hint"
+            android:textColor="?attr/uiInk3"
             android:textSize="11sp" />
     </LinearLayout>
 </ScrollView>

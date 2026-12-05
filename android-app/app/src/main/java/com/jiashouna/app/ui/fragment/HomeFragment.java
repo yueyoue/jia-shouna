@@ -14,6 +14,7 @@ import com.jiashouna.app.R;
 import com.jiashouna.app.api.ApiClient;
 import com.jiashouna.app.db.LocalDb;
 import com.jiashouna.app.utils.NetworkUtils;
+import com.jiashouna.app.utils.ThemeManager;
 import com.jiashouna.app.model.Goods;
 import com.jiashouna.app.ui.AddItemActivity;
 import com.jiashouna.app.ui.AddSpaceActivity;
@@ -79,13 +80,7 @@ public class HomeFragment extends Fragment {
         });
 
         // 收纳空间 → 切换到空间Tab
-        v.findViewById(R.id.card_space_count).setOnClickListener(e -> {
-            if (getActivity() != null) {
-                com.google.android.material.bottomnavigation.BottomNavigationView nav =
-                    getActivity().findViewById(R.id.bottom_nav);
-                if (nav != null) nav.setSelectedItemId(R.id.nav_spaces);
-            }
-        });
+        v.findViewById(R.id.card_space_count).setOnClickListener(e -> switchTab(R.id.nav_spaces));
 
         // 家庭成员 → 家庭共享
         v.findViewById(R.id.card_member_count).setOnClickListener(e ->
@@ -141,8 +136,30 @@ public class HomeFragment extends Fragment {
         v.findViewById(R.id.btn_document).setOnClickListener(e ->
             startActivity(new Intent(getActivity(), com.jiashouna.app.ui.DocumentListActivity.class)));
 
+        // === 新首页入口 ===
+        v.findViewById(R.id.btn_scan_search).setOnClickListener(e -> {
+            Intent i = new Intent(getActivity(), AddItemActivity.class);
+            i.putExtra("mode", "scan");
+            startActivity(i);
+        });
+        v.findViewById(R.id.btn_handle_expiring).setOnClickListener(e -> switchTab(R.id.nav_reminders));
+        v.findViewById(R.id.space_kitchen).setOnClickListener(e -> switchTab(R.id.nav_spaces));
+        v.findViewById(R.id.space_fridge).setOnClickListener(e -> switchTab(R.id.nav_spaces));
+        v.findViewById(R.id.space_living).setOnClickListener(e -> switchTab(R.id.nav_spaces));
+        v.findViewById(R.id.btn_family_share_home).setOnClickListener(e ->
+            startActivity(new Intent(getActivity(), FamilyShareActivity.class)));
+        v.findViewById(R.id.btn_stats_home).setOnClickListener(e ->
+            startActivity(new Intent(getActivity(), com.jiashouna.app.ui.StatsActivity.class)));
+
         loadData();
         return v;
+    }
+
+    private void switchTab(int navId) {
+        if (getActivity() == null) return;
+        com.google.android.material.bottomnavigation.BottomNavigationView nav =
+            getActivity().findViewById(R.id.bottom_nav);
+        if (nav != null) nav.setSelectedItemId(navId);
     }
 
     @Override
@@ -155,20 +172,20 @@ public class HomeFragment extends Fragment {
         App app = App.getInstance();
 
         // 设置日期
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy年M月d日 EEEE", Locale.CHINA);
+        SimpleDateFormat sdf = new SimpleDateFormat("M月d日 EEEE", Locale.CHINA);
         tvDate.setText(sdf.format(new Date()));
 
         // 设置问候语
         int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
         String greeting;
-        if (hour < 6) greeting = "凌晨好，欢迎回来 🌙";
-        else if (hour < 9) greeting = "早上好，欢迎回来 🌅";
-        else if (hour < 12) greeting = "上午好，欢迎回来 ☀️";
-        else if (hour < 14) greeting = "中午好，欢迎回来 🌞";
-        else if (hour < 18) greeting = "下午好，欢迎回来 👋";
-        else if (hour < 22) greeting = "晚上好，欢迎回来 🌆";
-        else greeting = "夜深了，欢迎回来 🌙";
-        tvGreeting.setText(greeting);
+        if (hour < 6) greeting = "夜深了，早点休息";
+        else if (hour < 9) greeting = "早上好，新的一天";
+        else if (hour < 12) greeting = "上午好，慢慢来";
+        else if (hour < 14) greeting = "中午好，别忘了吃饭";
+        else if (hour < 18) greeting = "下午好，辛苦了";
+        else if (hour < 22) greeting = "晚上好，回家吧";
+        else greeting = "夜深了，早点休息";
+        tvGreeting.setText(greeting + " 👋");
 
         houseId = app.getCurrentHouseId();
         if (houseId <= 0) {
@@ -384,7 +401,7 @@ public class HomeFragment extends Fragment {
             TextView tv = new TextView(getActivity());
             tv.setText(msg);
             tv.setTextSize(13);
-            tv.setTextColor(Color.parseColor("#C25A1E"));
+            tv.setTextColor(ThemeManager.color(requireContext(), R.attr.uiClay, 0xFF9E4A32));
             viewFlipperAnnouncement.addView(tv);
         }
 
@@ -472,13 +489,15 @@ public class HomeFragment extends Fragment {
             chip.setPadding(px, dp(8), px, dp(8));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, dp(34));
-            if (layoutCategoryChips.indexOfChild(chip) > 0) lp.setMarginStart(dp(8));
+            if (layoutCategoryChips.getChildCount() > 0) lp.setMarginStart(dp(8));
             chip.setLayoutParams(lp);
 
             boolean isActive = (cat.equals("全部") && selectedCategory.isEmpty())
                 || cat.equals(selectedCategory);
-            chip.setBackgroundResource(isActive ? R.drawable.bg_pill_active : R.drawable.bg_pill_inactive);
-            chip.setTextColor(isActive ? 0xFFFFFFFF : 0xFF718096);
+            chip.setBackgroundResource(isActive ? R.drawable.ui_pill_active : R.drawable.ui_pill_inactive);
+            chip.setTextColor(isActive
+                ? ThemeManager.color(requireContext(), R.attr.uiSurface, 0xFFFFFFFF)
+                : ThemeManager.color(requireContext(), R.attr.uiInk2, 0xFF66706A));
 
             chip.setOnClickListener(v -> {
                 selectedCategory = cat.equals("全部") ? "" : cat;
@@ -616,7 +635,7 @@ public class HomeFragment extends Fragment {
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         android.graphics.drawable.GradientDrawable imgBg = new android.graphics.drawable.GradientDrawable();
         imgBg.setCornerRadius(dp(8));
-        imgBg.setColor(0xFFE7EEFF);
+        imgBg.setColor(ThemeManager.color(requireContext(), R.attr.uiPrimarySoft, 0xFFE7F0EA));
         imgView.setBackground(imgBg);
 
         String coverImage = item.has("cover_image") && !item.get("cover_image").isJsonNull()
@@ -661,7 +680,7 @@ public class HomeFragment extends Fragment {
         TextView name = new TextView(getActivity());
         name.setText(item.has("name") ? item.get("name").getAsString() : "");
         name.setTextSize(16);
-        name.setTextColor(Color.parseColor("#121C2C"));
+        name.setTextColor(ThemeManager.color(requireContext(), R.attr.uiInk, 0xFF22262B));
         name.setTypeface(null, Typeface.BOLD);
         LinearLayout.LayoutParams nameLp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1);
         name.setLayoutParams(nameLp);
@@ -679,18 +698,18 @@ public class HomeFragment extends Fragment {
                 long daysLeft = diff / (1000 * 60 * 60 * 24);
                 if (daysLeft < 0) {
                     expiryTag.setText("已过期");
-                    expiryTag.setTextColor(Color.parseColor("#F56565"));
+                    expiryTag.setTextColor(ThemeManager.color(requireContext(), R.attr.uiClay, 0xFF9E4A32));
                     expiryTag.setTypeface(null, Typeface.BOLD);
                 } else if (daysLeft <= 2) {
                     expiryTag.setText("还有 " + daysLeft + " 天过期");
-                    expiryTag.setTextColor(Color.parseColor("#ED8936"));
+                    expiryTag.setTextColor(ThemeManager.color(requireContext(), R.attr.uiAmber, 0xFF8A5A2B));
                 } else {
                     expiryTag.setText("还有 " + daysLeft + " 天过期");
-                    expiryTag.setTextColor(Color.parseColor("#ED8936"));
+                    expiryTag.setTextColor(ThemeManager.color(requireContext(), R.attr.uiAmber, 0xFF8A5A2B));
                 }
             } catch (Exception e) {
                 expiryTag.setText(expiry);
-                expiryTag.setTextColor(Color.parseColor("#ED8936"));
+                expiryTag.setTextColor(ThemeManager.color(requireContext(), R.attr.uiAmber, 0xFF8A5A2B));
             }
         }
         expiryTag.setTextSize(12);
@@ -703,7 +722,7 @@ public class HomeFragment extends Fragment {
         TextView location = new TextView(getActivity());
         location.setText("📍 " + spaceName);
         location.setTextSize(12);
-        location.setTextColor(Color.parseColor("#564338"));
+        location.setTextColor(ThemeManager.color(requireContext(), R.attr.uiInk2, 0xFF66706A));
         LinearLayout.LayoutParams locLp = new LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         locLp.topMargin = dp(4);
@@ -734,7 +753,7 @@ public class HomeFragment extends Fragment {
 
         // Divider (except last item)
         View divider = new View(getActivity());
-        divider.setBackgroundColor(Color.parseColor("#E2E8F0"));
+        divider.setBackgroundColor(ThemeManager.color(requireContext(), R.attr.uiLine, 0xFFE8E5DE));
         LinearLayout.LayoutParams divLp = new LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, dp(1));
         divider.setLayoutParams(divLp);
@@ -764,7 +783,7 @@ public class HomeFragment extends Fragment {
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         android.graphics.drawable.GradientDrawable imgBg = new android.graphics.drawable.GradientDrawable();
         imgBg.setCornerRadius(dp(8));
-        imgBg.setColor(0xFFE7EEFF);
+        imgBg.setColor(ThemeManager.color(requireContext(), R.attr.uiPrimarySoft, 0xFFE7F0EA));
         imgView.setBackground(imgBg);
 
         String coverImage = item.has("cover_image") && !item.get("cover_image").isJsonNull()
@@ -784,7 +803,7 @@ public class HomeFragment extends Fragment {
         TextView name = new TextView(getActivity());
         name.setText(item.has("name") ? item.get("name").getAsString() : "");
         name.setTextSize(16);
-        name.setTextColor(Color.parseColor("#121C2C"));
+        name.setTextColor(ThemeManager.color(requireContext(), R.attr.uiInk, 0xFF22262B));
         name.setTypeface(null, Typeface.BOLD);
         name.setMaxLines(1);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -800,7 +819,7 @@ public class HomeFragment extends Fragment {
         TextView location = new TextView(getActivity());
         location.setText("📍 " + spaceName);
         location.setTextSize(12);
-        location.setTextColor(Color.parseColor("#564338"));
+        location.setTextColor(ThemeManager.color(requireContext(), R.attr.uiInk2, 0xFF66706A));
         LinearLayout.LayoutParams locLp = new LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         locLp.topMargin = dp(4);
@@ -833,7 +852,7 @@ public class HomeFragment extends Fragment {
         TextView tv = new TextView(getActivity());
         tv.setText(text);
         tv.setGravity(Gravity.CENTER);
-        tv.setTextColor(Color.parseColor("#A0AEC0"));
+        tv.setTextColor(ThemeManager.color(requireContext(), R.attr.uiInk3, 0xFF6E746E));
         tv.setTextSize(14);
         tv.setPadding(0, dp(32), 0, dp(32));
         container.addView(tv);

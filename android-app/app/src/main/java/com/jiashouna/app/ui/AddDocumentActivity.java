@@ -21,7 +21,7 @@ import com.jiashouna.app.api.ApiClient;
 import java.io.*;
 import java.util.*;
 
-public class AddDocumentActivity extends AppCompatActivity {
+public class AddDocumentActivity extends BaseActivity {
     private EditText etName, etDocNo, etIssuer, etNote;
     private Spinner spCategory, spPrivate;
     private TextView tvIssueDate, tvExpiryDate;

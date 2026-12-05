@@ -4,14 +4,14 @@
         android:height="3dp"
         android:gravity="top|end">
         <shape android:shape="rectangle">
-            <solid android:color="#9B4500" />
+            <solid android:color="?attr/uiPrimary" />
         </shape>
     </item>
     <item
         android:width="3dp"
         android:gravity="top|end">
         <shape android:shape="rectangle">
-            <solid android:color="#9B4500" />
+            <solid android:color="?attr/uiPrimary" />
         </shape>
     </item>
 </layer-list>

@@ -2,14 +2,14 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="?attr/uiBg"
     android:orientation="vertical">
 
     <!-- 顶部导航 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:background="@color/card"
+        android:background="?attr/uiSurface"
         android:elevation="2dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -23,7 +23,7 @@
             android:background="@drawable/bg_icon_btn_rounded"
             android:gravity="center"
             android:text="←"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/uiInk"
             android:textSize="18sp" />
 
         <TextView
@@ -32,7 +32,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="家庭分享"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/uiInk"
             android:textSize="17sp"
             android:textStyle="bold" />
 
@@ -64,7 +64,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="👨‍👩‍👧 邀请家人加入"
-                    android:textColor="@color/white"
+                    android:textColor="?attr/uiSurface"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -74,7 +74,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:text="我的家"
-                    android:textColor="@color/white"
+                    android:textColor="?attr/uiSurface"
                     android:textSize="14sp"
                     android:alpha="0.8" />
 
@@ -84,7 +84,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="0 位成员"
-                    android:textColor="@color/white"
+                    android:textColor="?attr/uiSurface"
                     android:textSize="12sp"
                     android:alpha="0.7" />
 
@@ -108,7 +108,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="邀请码"
-                            android:textColor="@color/white"
+                            android:textColor="?attr/uiSurface"
                             android:textSize="11sp"
                             android:alpha="0.7" />
 
@@ -119,7 +119,7 @@
                             android:layout_marginTop="2dp"
                             android:fontFamily="monospace"
                             android:text="HOME-XXXX"
-                            android:textColor="@color/white"
+                            android:textColor="?attr/uiSurface"
                             android:textSize="20sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -133,7 +133,7 @@
                         android:paddingStart="16dp"
                         android:paddingEnd="16dp"
                         android:text="复制"
-                        android:textColor="@color/white"
+                        android:textColor="?attr/uiSurface"
                         android:textSize="13sp" />
                 </LinearLayout>
             </LinearLayout>
@@ -145,7 +145,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginBottom="12dp"
                 android:text="分享给家人"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/uiInk"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
@@ -179,7 +179,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:text="微信分享"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="?attr/uiInk2"
                         android:textSize="12sp" />
                 </LinearLayout>
 
@@ -208,7 +208,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:text="复制链接"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="?attr/uiInk2"
                         android:textSize="12sp" />
                 </LinearLayout>
             </LinearLayout>
@@ -229,7 +229,7 @@
                     android:background="@drawable/bg_button_primary_warm"
                     android:gravity="center"
                     android:text="➕ 创建新家庭"
-                    android:textColor="@color/white"
+                    android:textColor="?attr/uiSurface"
                     android:textSize="13sp" />
 
                 <TextView
@@ -241,7 +241,7 @@
                     android:background="@drawable/bg_button_outline_warm"
                     android:gravity="center"
                     android:text="🔗 加入其他房屋"
-                    android:textColor="@color/primary"
+                    android:textColor="?attr/uiPrimary"
                     android:textSize="13sp" />
             </LinearLayout>
 
@@ -252,7 +252,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginBottom="8dp"
                 android:text="🏠 我的家庭"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/uiInk"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
@@ -269,7 +269,7 @@
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="12dp"
                 android:text="👥 成员列表"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/uiInk"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 

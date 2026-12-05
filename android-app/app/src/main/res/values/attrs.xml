@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 语义化主题属性：所有布局与 drawable 只引用这些属性，主题切换时整屏生效 -->
+    <attr name="uiBg" format="color" />
+    <attr name="uiSurface" format="color" />
+    <attr name="uiSurfaceSoft" format="color" />
+    <attr name="uiInk" format="color" />
+    <attr name="uiInk2" format="color" />
+    <attr name="uiInk3" format="color" />
+    <attr name="uiPrimary" format="color" />
+    <attr name="uiPrimaryDeep" format="color" />
+    <attr name="uiPrimarySoft" format="color" />
+    <attr name="uiPrimaryDot" format="color" />
+    <attr name="uiPrimaryGlow" format="color" />
+    <attr name="uiPrimaryLine" format="color" />
+    <attr name="uiShadow" format="color" />
+    <attr name="uiLine" format="color" />
+    <attr name="uiClay" format="color" />
+    <attr name="uiClaySoft" format="color" />
+    <attr name="uiClayLine" format="color" />
+    <attr name="uiAmber" format="color" />
+    <attr name="uiAmberSoft" format="color" />
+    <attr name="uiSpace1Bg" format="color" />
+    <attr name="uiSpace1Fg" format="color" />
+    <attr name="uiSpace2Bg" format="color" />
+    <attr name="uiSpace2Fg" format="color" />
+    <attr name="uiSpace3Bg" format="color" />
+    <attr name="uiSpace3Fg" format="color" />
+
+    <declare-styleable name="DecorView">
+        <attr name="decorMode" format="enum">
+            <enum name="dots" value="0" />
+            <enum name="arcs" value="1" />
+            <enum name="dash" value="2" />
+            <enum name="stripes" value="3" />
+            <enum name="sparkle" value="4" />
+        </attr>
+    </declare-styleable>
+</resources>

@@ -12,13 +12,14 @@ import com.jiashouna.app.R;
 import com.jiashouna.app.api.ApiClient;
 import com.jiashouna.app.ui.FamilyShareActivity;
 import com.jiashouna.app.ui.LoginActivity;
+import com.jiashouna.app.utils.ThemeManager;
 
 public class ProfileFragment extends Fragment {
 
     private TextView tvAvatar, tvNickname, tvUserId;
     private TextView tvItemCount, tvSpaceCount, tvOperations;
     private TextView tvHouseName, tvMemberCount, tvInviteCode;
-    private TextView tvVersion;
+    private TextView tvVersion, tvThemeName;
     private LinearLayout layoutMembers;
 
     @Override
@@ -48,7 +49,26 @@ public class ProfileFragment extends Fragment {
         tvMemberCount = v.findViewById(R.id.tv_member_count);
         tvInviteCode = v.findViewById(R.id.tv_invite_code);
         tvVersion = v.findViewById(R.id.tv_version);
+        tvThemeName = v.findViewById(R.id.tv_theme_name);
+        if (tvThemeName != null) tvThemeName.setText(ThemeManager.name(requireContext()));
         layoutMembers = v.findViewById(R.id.layout_members);
+
+        // 主题外观：5 套配色切换
+        setupMenuClick(v, R.id.menu_theme, () -> {
+            String[] names = {"暖森绿", "陶土奶油", "雾海蓝", "紫藤灰", "暖金奶油"};
+            int current = ThemeManager.getIndex(requireContext());
+            new android.app.AlertDialog.Builder(requireActivity())
+                    .setTitle("主题外观")
+                    .setSingleChoiceItems(names, current, (dialog, which) -> {
+                        if (which != ThemeManager.getIndex(requireContext())) {
+                            ThemeManager.setIndex(requireContext(), which);
+                            dialog.dismiss();
+                            if (getActivity() != null) getActivity().recreate();
+                        } else dialog.dismiss();
+                    })
+                    .setNegativeButton("取消", null)
+                    .show();
+        });
 
         // 退出登录
         View btnLogout = v.findViewById(R.id.btn_logout);

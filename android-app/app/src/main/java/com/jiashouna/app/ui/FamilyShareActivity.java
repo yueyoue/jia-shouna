@@ -12,7 +12,7 @@ import com.jiashouna.app.R;
 import com.jiashouna.app.api.ApiClient;
 import java.util.HashMap;
 
-public class FamilyShareActivity extends AppCompatActivity {
+public class FamilyShareActivity extends BaseActivity {
     private TextView tvHouseName, tvInviteCode, tvMemberCount;
     private LinearLayout llMembers;
     private TextView btnCopyCode, btnJoin, btnCreateHouse;

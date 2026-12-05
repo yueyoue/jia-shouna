@@ -12,7 +12,7 @@ import com.google.gson.JsonObject;
 /**
  * 启动页 - 检查登录状态 + 版本更新
  */
-public class SplashActivity extends AppCompatActivity {
+public class SplashActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

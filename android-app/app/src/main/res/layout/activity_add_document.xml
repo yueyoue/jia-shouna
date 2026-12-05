@@ -2,14 +2,14 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="?attr/uiBg"
     android:orientation="vertical">
 
     <!-- 顶部栏 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/card"
+        android:background="?attr/uiSurface"
         android:elevation="2dp"
         android:gravity="center_vertical"
         android:paddingStart="8dp"
@@ -24,14 +24,14 @@
             android:gravity="center"
             android:text="←"
             android:textSize="20sp"
-            android:textColor="@color/text_primary" />
+            android:textColor="?attr/uiInk" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="添加文件档案"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/uiInk"
             android:textSize="18sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -53,7 +53,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="文件名称 *"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/uiInk"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -72,7 +72,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="分类"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/uiInk"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -88,7 +88,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="证件号码/合同编号"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/uiInk"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -107,7 +107,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="签发机构/甲方"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/uiInk"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -139,7 +139,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="签发日期"
-                        android:textColor="@color/text_primary"
+                        android:textColor="?attr/uiInk"
                         android:textSize="13sp"
                         android:textStyle="bold" />
 
@@ -152,7 +152,7 @@
                         android:paddingStart="12dp"
                         android:paddingEnd="12dp"
                         android:text="点击选择"
-                        android:textColor="@color/text_hint"
+                        android:textColor="?attr/uiInk3"
                         android:textSize="14sp"
                         android:layout_marginTop="4dp" />
                 </LinearLayout>
@@ -168,7 +168,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="到期日期"
-                        android:textColor="@color/text_primary"
+                        android:textColor="?attr/uiInk"
                         android:textSize="13sp"
                         android:textStyle="bold" />
 
@@ -181,7 +181,7 @@
                         android:paddingStart="12dp"
                         android:paddingEnd="12dp"
                         android:text="点击选择"
-                        android:textColor="@color/text_hint"
+                        android:textColor="?attr/uiInk3"
                         android:textSize="14sp"
                         android:layout_marginTop="4dp" />
                 </LinearLayout>
@@ -192,7 +192,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="存放位置"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/uiInk"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -212,7 +212,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="点击选择存放位置"
-                    android:textColor="@color/text_hint"
+                    android:textColor="?attr/uiInk3"
                     android:textSize="14sp" />
 
                 <View
@@ -224,7 +224,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="›"
-                    android:textColor="@color/text_hint"
+                    android:textColor="?attr/uiInk3"
                     android:textSize="16sp" />
             </LinearLayout>
 
@@ -234,7 +234,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:text=""
-                android:textColor="@color/primary"
+                android:textColor="?attr/uiPrimary"
                 android:textSize="10sp"
                 android:layout_marginBottom="16dp" />
 
@@ -243,7 +243,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="可见范围"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/uiInk"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -259,7 +259,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="文件照片"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/uiInk"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -279,7 +279,7 @@
                     android:background="@drawable/bg_button_outline_warm"
                     android:gravity="center"
                     android:text="📷 拍照扫描"
-                    android:textColor="@color/primary"
+                    android:textColor="?attr/uiPrimary"
                     android:textSize="14sp" />
 
                 <TextView
@@ -291,7 +291,7 @@
                     android:background="@drawable/bg_button_outline_warm"
                     android:gravity="center"
                     android:text="🖼 相册选择"
-                    android:textColor="@color/primary"
+                    android:textColor="?attr/uiPrimary"
                     android:textSize="14sp" />
             </LinearLayout>
 
@@ -307,7 +307,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="备注"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/uiInk"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -329,7 +329,7 @@
                 android:layout_height="52dp"
                 android:background="@drawable/bg_button_primary_warm"
                 android:text="保存"
-                android:textColor="@color/white"
+                android:textColor="?attr/uiSurface"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 

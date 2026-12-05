@@ -3,7 +3,7 @@
     <!-- Left border accent -->
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="@color/primary" />
+            <solid android:color="?attr/uiPrimary" />
             <corners
                 android:topLeftRadius="12dp"
                 android:bottomLeftRadius="12dp"
@@ -15,7 +15,7 @@
     <!-- Card background with inset for left border -->
     <item android:left="4dp">
         <shape android:shape="rectangle">
-            <solid android:color="#FFFFFF" />
+            <solid android:color="?attr/uiSurface" />
             <corners
                 android:topLeftRadius="0dp"
                 android:bottomLeftRadius="0dp"

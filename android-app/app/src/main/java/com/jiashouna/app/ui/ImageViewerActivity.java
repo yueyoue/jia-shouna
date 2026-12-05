@@ -15,7 +15,7 @@ import java.util.ArrayList;
 /**
  * 全屏图片查看器 - 支持左右滑动和双指缩放
  */
-public class ImageViewerActivity extends AppCompatActivity {
+public class ImageViewerActivity extends BaseActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

@@ -17,7 +17,7 @@
             <solid android:color="#00000000" />
             <stroke
                 android:width="2dp"
-                android:color="#9B4500" />
+                android:color="?attr/uiPrimary" />
             <corners android:radius="8dp" />
         </shape>
     </item>

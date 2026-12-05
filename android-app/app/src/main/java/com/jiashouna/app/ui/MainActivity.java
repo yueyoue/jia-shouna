@@ -12,7 +12,7 @@ import com.jiashouna.app.ui.fragment.RemindersFragment;
 import com.jiashouna.app.ui.fragment.ProfileFragment;
 import com.jiashouna.app.ui.fragment.DressingRoomFragment;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends BaseActivity {
     private BottomNavigationView bottomNav;
 
     @Override
@@ -22,9 +22,18 @@ public class MainActivity extends AppCompatActivity {
 
         bottomNav = findViewById(R.id.bottom_nav);
 
-        // 默认显示首页
+        // 默认显示首页；支持首页提醒入口指定 Tab
         if (savedInstanceState == null) {
-            loadFragment(new HomeFragment());
+            String openTab = getIntent().getStringExtra("open_tab");
+            if ("reminders".equals(openTab)) {
+                loadFragment(new RemindersFragment());
+                bottomNav.setSelectedItemId(R.id.nav_reminders);
+            } else if ("spaces".equals(openTab)) {
+                loadFragment(new SpacesFragment());
+                bottomNav.setSelectedItemId(R.id.nav_spaces);
+            } else {
+                loadFragment(new HomeFragment());
+            }
         }
 
         bottomNav.setOnItemSelectedListener(item -> {

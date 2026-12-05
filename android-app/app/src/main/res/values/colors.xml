@@ -45,4 +45,97 @@
     <!-- 旧兼容色名 -->
     <color name="orange_light">#FFF3E6</color>
     <color name="teal_light">#EFF8E8</color>
+
+    <!-- ===== 主题调色板（对应原型 5 套配色） ===== -->
+    <!-- 暖森绿 sage -->
+    <color name="sage_primary">#2F6B5F</color>
+    <color name="sage_primary_deep">#24544A</color>
+    <color name="sage_primary_soft">#E7F0EA</color>
+    <color name="sage_primary_dot">#0D2F6B5F</color>
+    <color name="sage_primary_glow">#172F6B5F</color>
+    <color name="sage_primary_line">#332F6B5F</color>
+    <color name="sage_bg">#F6F4EF</color>
+    <color name="sage_surface_soft">#F1EFE9</color>
+    <color name="sage_ink">#22262B</color>
+    <color name="sage_ink2">#66706A</color>
+    <color name="sage_ink3">#6E746E</color>
+    <color name="sage_line">#E8E5DE</color>
+    <!-- 陶土奶油 terra -->
+    <color name="terra_primary">#A44A32</color>
+    <color name="terra_primary_deep">#843825</color>
+    <color name="terra_primary_soft">#F6E9E4</color>
+    <color name="terra_primary_dot">#0DA44A32</color>
+    <color name="terra_primary_glow">#17A44A32</color>
+    <color name="terra_primary_line">#33A44A32</color>
+    <color name="terra_bg">#FBF5F0</color>
+    <color name="terra_surface_soft">#F6EFE9</color>
+    <color name="terra_ink">#2D2622</color>
+    <color name="terra_ink2">#6D615A</color>
+    <color name="terra_ink3">#82766E</color>
+    <color name="terra_line">#EEE7E0</color>
+    <!-- 雾海蓝 ocean -->
+    <color name="ocean_primary">#2C6389</color>
+    <color name="ocean_primary_deep">#20506F</color>
+    <color name="ocean_primary_soft">#E5EFF5</color>
+    <color name="ocean_primary_dot">#0D2C6389</color>
+    <color name="ocean_primary_glow">#172C6389</color>
+    <color name="ocean_primary_line">#332C6389</color>
+    <color name="ocean_bg">#F3F6F9</color>
+    <color name="ocean_surface_soft">#EDF1F5</color>
+    <color name="ocean_ink">#222A31</color>
+    <color name="ocean_ink2">#5F6C76</color>
+    <color name="ocean_ink3">#75818A</color>
+    <color name="ocean_line">#E3E9EF</color>
+    <!-- 紫藤灰 lilac -->
+    <color name="lilac_primary">#6A5396</color>
+    <color name="lilac_primary_deep">#533F79</color>
+    <color name="lilac_primary_soft">#EEE9F5</color>
+    <color name="lilac_primary_dot">#0D6A5396</color>
+    <color name="lilac_primary_glow">#176A5396</color>
+    <color name="lilac_primary_line">#336A5396</color>
+    <color name="lilac_bg">#F6F3F8</color>
+    <color name="lilac_surface_soft">#F1EDF5</color>
+    <color name="lilac_ink">#282430</color>
+    <color name="lilac_ink2">#655E70</color>
+    <color name="lilac_ink3">#7C7585</color>
+    <color name="lilac_line">#EAE5F0</color>
+    <!-- 暖金奶油 honey -->
+    <color name="honey_primary">#8A642F</color>
+    <color name="honey_primary_deep">#6C4C23</color>
+    <color name="honey_primary_soft">#F4EBDD</color>
+    <color name="honey_primary_dot">#0D8A642F</color>
+    <color name="honey_primary_glow">#178A642F</color>
+    <color name="honey_primary_line">#338A642F</color>
+    <color name="honey_bg">#FAF6EE</color>
+    <color name="honey_surface_soft">#F5F0E6</color>
+    <color name="honey_ink">#2B2721</color>
+    <color name="honey_ink2">#6C6557</color>
+    <color name="honey_ink3">#827A6A</color>
+    <color name="honey_line">#EAE4D8</color>
+
+    <!-- 语义色：不随主题漂移 -->
+    <color name="ui_clay">#9E4A32</color>
+    <color name="ui_clay_soft">#FBEDE6</color>
+    <color name="ui_clay_line">#299E4A32</color>
+    <color name="ui_amber">#8A5A2B</color>
+    <color name="ui_amber_soft">#FCF3E7</color>
+    <color name="ui_shadow">#0F22262B</color>
+    <color name="ui_surface">#FFFFFF</color>
+
+    <!-- 空间图标底色（各主题共用一组协调色） -->
+    <color name="space1_bg_sage">#E7F0EA</color><color name="space1_fg_sage">#2F6B5F</color>
+    <color name="space2_bg_sage">#F3EAE3</color><color name="space2_fg_sage">#A66A45</color>
+    <color name="space3_bg_sage">#E8EEF5</color><color name="space3_fg_sage">#4A6F9C</color>
+    <color name="space1_bg_terra">#F6E9E4</color><color name="space1_fg_terra">#A44A32</color>
+    <color name="space2_bg_terra">#F1EDE2</color><color name="space2_fg_terra">#8A6A33</color>
+    <color name="space3_bg_terra">#EAEFF4</color><color name="space3_fg_terra">#4A6F9C</color>
+    <color name="space1_bg_ocean">#E5EFF5</color><color name="space1_fg_ocean">#2C6389</color>
+    <color name="space2_bg_ocean">#F6ECE5</color><color name="space2_fg_ocean">#A66A45</color>
+    <color name="space3_bg_ocean">#EEEAF5</color><color name="space3_fg_ocean">#6A5396</color>
+    <color name="space1_bg_lilac">#EEE9F5</color><color name="space1_fg_lilac">#6A5396</color>
+    <color name="space2_bg_lilac">#F6E9EC</color><color name="space2_fg_lilac">#A04A5E</color>
+    <color name="space3_bg_lilac">#E7EFF4</color><color name="space3_fg_lilac">#4A6F9C</color>
+    <color name="space1_bg_honey">#F4EBDD</color><color name="space1_fg_honey">#8A642F</color>
+    <color name="space2_bg_honey">#F7E9E2</color><color name="space2_fg_honey">#A44A32</color>
+    <color name="space3_bg_honey">#EAF0EA</color><color name="space3_fg_honey">#4F7D63</color>
 </resources>

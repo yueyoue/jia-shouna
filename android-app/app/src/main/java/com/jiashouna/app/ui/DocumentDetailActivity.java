@@ -19,7 +19,7 @@ import com.bumptech.glide.Glide;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
-public class DocumentDetailActivity extends AppCompatActivity {
+public class DocumentDetailActivity extends BaseActivity {
     private int documentId;
     private TextView tvName, tvCategory, tvDocNo, tvIssuer, tvIssueDate, tvExpiryDate;
     private TextView tvLocation, tvNote, tvCreator, tvCreatedTime, tvExpiryBanner;

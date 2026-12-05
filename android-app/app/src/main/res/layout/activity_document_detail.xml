@@ -2,7 +2,7 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background">
+    android:background="?attr/uiBg">
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -18,7 +18,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/card"
+                android:background="?attr/uiSurface"
                 android:elevation="2dp"
                 android:gravity="center_vertical"
                 android:paddingStart="8dp"
@@ -33,7 +33,7 @@
                     android:gravity="center"
                     android:text="←"
                     android:textSize="20sp"
-                    android:textColor="@color/text_primary" />
+                    android:textColor="?attr/uiInk" />
 
                 <TextView
                     android:id="@+id/tv_name"
@@ -41,7 +41,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="文件详情"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/uiInk"
                     android:textSize="18sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -75,7 +75,7 @@
                 android:paddingTop="4dp"
                 android:paddingBottom="4dp"
                 android:textSize="12sp"
-                android:textColor="@color/primary" />
+                android:textColor="?attr/uiPrimary" />
 
             <!-- 图片区域 -->
             <LinearLayout
@@ -108,14 +108,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="证件号码/合同编号"
-                        android:textColor="@color/text_hint"
+                        android:textColor="?attr/uiInk3"
                         android:textSize="11sp" />
 
                     <TextView
                         android:id="@+id/tv_doc_no"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/text_primary"
+                        android:textColor="?attr/uiInk"
                         android:textSize="15sp"
                         android:layout_marginTop="2dp" />
                 </LinearLayout>
@@ -133,14 +133,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="签发机构/甲方"
-                        android:textColor="@color/text_hint"
+                        android:textColor="?attr/uiInk3"
                         android:textSize="11sp" />
 
                     <TextView
                         android:id="@+id/tv_issuer"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/text_primary"
+                        android:textColor="?attr/uiInk"
                         android:textSize="15sp"
                         android:layout_marginTop="2dp" />
                 </LinearLayout>
@@ -158,14 +158,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="签发日期"
-                        android:textColor="@color/text_hint"
+                        android:textColor="?attr/uiInk3"
                         android:textSize="11sp" />
 
                     <TextView
                         android:id="@+id/tv_issue_date"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/text_primary"
+                        android:textColor="?attr/uiInk"
                         android:textSize="15sp"
                         android:layout_marginTop="2dp" />
                 </LinearLayout>
@@ -183,14 +183,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="到期日期"
-                        android:textColor="@color/text_hint"
+                        android:textColor="?attr/uiInk3"
                         android:textSize="11sp" />
 
                     <TextView
                         android:id="@+id/tv_expiry_date"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/text_primary"
+                        android:textColor="?attr/uiInk"
                         android:textSize="15sp"
                         android:layout_marginTop="2dp" />
                 </LinearLayout>
@@ -200,7 +200,7 @@
                     android:id="@+id/tv_location"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/text_primary"
+                    android:textColor="?attr/uiInk"
                     android:textSize="15sp"
                     android:visibility="gone" />
 
@@ -217,14 +217,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="备注"
-                        android:textColor="@color/text_hint"
+                        android:textColor="?attr/uiInk3"
                         android:textSize="11sp" />
 
                     <TextView
                         android:id="@+id/tv_note"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/text_primary"
+                        android:textColor="?attr/uiInk"
                         android:textSize="14sp"
                         android:layout_marginTop="2dp" />
                 </LinearLayout>
@@ -244,14 +244,14 @@
                     android:id="@+id/tv_creator"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/text_hint"
+                    android:textColor="?attr/uiInk3"
                     android:textSize="12sp" />
 
                 <TextView
                     android:id="@+id/tv_created_time"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/text_hint"
+                    android:textColor="?attr/uiInk3"
                     android:textSize="11sp"
                     android:layout_marginTop="2dp" />
             </LinearLayout>
@@ -267,7 +267,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:background="@color/card"
+        android:background="?attr/uiSurface"
         android:elevation="8dp"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
@@ -283,7 +283,7 @@
             android:background="@drawable/bg_button_outline_warm"
             android:gravity="center"
             android:text="✏️ 编辑"
-            android:textColor="@color/primary"
+            android:textColor="?attr/uiPrimary"
             android:textSize="14sp" />
 
         <TextView

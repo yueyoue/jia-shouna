@@ -21,7 +21,7 @@ import com.jiashouna.app.utils.NetworkUtils;
 
 import java.util.HashMap;
 
-public class AddSpaceActivity extends AppCompatActivity {
+public class AddSpaceActivity extends BaseActivity {
     private EditText etName;
     private View levelRoom, levelContainer, levelArea;
     private Switch swShared;

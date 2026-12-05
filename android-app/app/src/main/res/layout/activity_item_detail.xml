@@ -2,7 +2,7 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background">
+    android:background="@android:color/transparent">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -19,7 +19,7 @@
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="220dp"
-                android:background="@drawable/bg_gradient_warm_no_radius">
+                android:background="@drawable/ui_hero_flat">
 
                 <androidx.viewpager2.widget.ViewPager2
                     android:id="@+id/viewpager_photos"
@@ -45,7 +45,7 @@
                     android:background="@drawable/bg_circle_white_20"
                     android:gravity="center"
                     android:text="←"
-                    android:textColor="@color/white"
+                    android:textColor="?attr/uiSurface"
                     android:textSize="18sp" />
 
                 <TextView
@@ -58,7 +58,7 @@
                     android:background="@drawable/bg_circle_white_20"
                     android:gravity="center"
                     android:text="⋯"
-                    android:textColor="@color/white"
+                    android:textColor="?attr/uiSurface"
                     android:textSize="16sp" />
 
                 <LinearLayout
@@ -90,7 +90,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="4dp"
                         android:text="其他"
-                        android:textColor="@color/white"
+                        android:textColor="?attr/uiSurface"
                         android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -117,7 +117,7 @@
                     android:paddingTop="3dp"
                     android:paddingBottom="3dp"
                     android:text="1/3"
-                    android:textColor="@color/white"
+                    android:textColor="?attr/uiSurface"
                     android:textSize="11sp"
                     android:visibility="gone" />
             </FrameLayout>
@@ -133,10 +133,10 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="24dp"
                     android:layout_marginTop="16dp"
-                    android:background="@drawable/bg_detail_info_row_warm"
+                    android:background="@drawable/ui_card_soft"
                     android:orientation="vertical"
                     android:padding="16dp">
 
@@ -145,7 +145,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="物品名称"
-                        android:textColor="@color/text_primary"
+                        android:textColor="?attr/uiInk"
                         android:textSize="20sp"
                         android:textStyle="bold" />
 
@@ -170,7 +170,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="4dp"
                             android:text=""
-                            android:textColor="@color/text_secondary"
+                            android:textColor="?attr/uiInk2"
                             android:textSize="13sp" />
                     </LinearLayout>
 
@@ -196,7 +196,7 @@
                             android:layout_marginStart="4dp"
                             android:fontFamily="monospace"
                             android:text=""
-                            android:textColor="@color/text_secondary"
+                            android:textColor="?attr/uiInk2"
                             android:textSize="12sp" />
                     </LinearLayout>
 
@@ -217,7 +217,7 @@
                             android:paddingTop="4dp"
                             android:paddingBottom="4dp"
                             android:text="⚠ 明天过期"
-                            android:textColor="@color/danger"
+                            android:textColor="?attr/uiClay"
                             android:textSize="12sp"
                             android:visibility="gone" />
 
@@ -231,7 +231,7 @@
                             android:paddingTop="4dp"
                             android:paddingBottom="4dp"
                             android:text="🔒 仅自己可见"
-                            android:textColor="@color/purple"
+                            android:textColor="?attr/uiSpace3Fg"
                             android:textSize="12sp"
                             android:visibility="gone" />
                     </LinearLayout>
@@ -241,8 +241,8 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="24dp"
                     android:layout_marginTop="12dp"
                     android:orientation="horizontal">
 
@@ -251,7 +251,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginEnd="6dp"
-                        android:background="@drawable/bg_detail_stat_card_warm"
+                        android:background="@drawable/ui_card"
                         android:gravity="center"
                         android:orientation="vertical"
                         android:paddingTop="14dp"
@@ -262,7 +262,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="1"
-                            android:textColor="@color/text_primary"
+                            android:textColor="?attr/uiInk"
                             android:textSize="24sp"
                             android:textStyle="bold" />
 
@@ -272,7 +272,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="个"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="?attr/uiInk2"
                             android:textSize="12sp" />
                     </LinearLayout>
 
@@ -281,7 +281,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="6dp"
-                        android:background="@drawable/bg_detail_stat_card_warm"
+                        android:background="@drawable/ui_card"
                         android:gravity="center"
                         android:orientation="vertical"
                         android:paddingTop="14dp"
@@ -292,7 +292,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="—"
-                            android:textColor="@color/text_primary"
+                            android:textColor="?attr/uiInk"
                             android:textSize="24sp"
                             android:textStyle="bold" />
 
@@ -301,7 +301,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="单位"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="?attr/uiInk2"
                             android:textSize="12sp" />
                     </LinearLayout>
                 </LinearLayout>
@@ -311,10 +311,10 @@
                     android:id="@+id/location_card"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="24dp"
                     android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_detail_info_row_warm"
+                    android:background="@drawable/ui_card_soft"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:padding="14dp">
@@ -336,7 +336,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="存放位置"
-                            android:textColor="@color/text_hint"
+                            android:textColor="?attr/uiInk3"
                             android:textSize="11sp" />
 
                         <TextView
@@ -345,7 +345,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="未分类"
-                            android:textColor="@color/text_primary"
+                            android:textColor="?attr/uiInk"
                             android:textSize="14sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -354,7 +354,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="›"
-                        android:textColor="@color/text_hint"
+                        android:textColor="?attr/uiInk3"
                         android:textSize="18sp" />
                 </LinearLayout>
 
@@ -363,10 +363,10 @@
                     android:id="@+id/layout_expiry_banner"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="24dp"
                     android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_detail_stat_card_warm"
+                    android:background="@drawable/ui_card"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:padding="14dp"
@@ -385,7 +385,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:text=""
-                        android:textColor="@color/danger"
+                        android:textColor="?attr/uiClay"
                         android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -395,10 +395,10 @@
                     android:id="@+id/layout_extended_info"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="24dp"
                     android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_detail_info_row_warm"
+                    android:background="@drawable/ui_card_soft"
                     android:orientation="vertical"
                     android:visibility="gone">
 
@@ -425,7 +425,7 @@
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:text="保质期"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="?attr/uiInk2"
                             android:textSize="13sp" />
 
                         <TextView
@@ -433,7 +433,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text=""
-                            android:textColor="@color/text_primary"
+                            android:textColor="?attr/uiInk"
                             android:textSize="13sp" />
                     </LinearLayout>
 
@@ -460,7 +460,7 @@
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:text="过期提醒"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="?attr/uiInk2"
                             android:textSize="13sp" />
 
                         <TextView
@@ -468,7 +468,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text=""
-                            android:textColor="@color/text_primary"
+                            android:textColor="?attr/uiInk"
                             android:textSize="13sp" />
                     </LinearLayout>
 
@@ -495,7 +495,7 @@
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:text="尺码"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="?attr/uiInk2"
                             android:textSize="13sp" />
 
                         <TextView
@@ -503,7 +503,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text=""
-                            android:textColor="@color/text_primary"
+                            android:textColor="?attr/uiInk"
                             android:textSize="13sp" />
                     </LinearLayout>
 
@@ -530,7 +530,7 @@
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:text="颜色"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="?attr/uiInk2"
                             android:textSize="13sp" />
 
                         <TextView
@@ -538,7 +538,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text=""
-                            android:textColor="@color/text_primary"
+                            android:textColor="?attr/uiInk"
                             android:textSize="13sp" />
                     </LinearLayout>
 
@@ -565,7 +565,7 @@
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:text="材质"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="?attr/uiInk2"
                             android:textSize="13sp" />
 
                         <TextView
@@ -573,7 +573,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text=""
-                            android:textColor="@color/text_primary"
+                            android:textColor="?attr/uiInk"
                             android:textSize="13sp" />
                     </LinearLayout>
 
@@ -600,7 +600,7 @@
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:text="鞋码"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="?attr/uiInk2"
                             android:textSize="13sp" />
 
                         <TextView
@@ -608,7 +608,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text=""
-                            android:textColor="@color/text_primary"
+                            android:textColor="?attr/uiInk"
                             android:textSize="13sp" />
                     </LinearLayout>
 
@@ -635,7 +635,7 @@
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:text="型号"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="?attr/uiInk2"
                             android:textSize="13sp" />
 
                         <TextView
@@ -643,7 +643,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text=""
-                            android:textColor="@color/text_primary"
+                            android:textColor="?attr/uiInk"
                             android:textSize="13sp" />
                     </LinearLayout>
 
@@ -670,7 +670,7 @@
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:text="序列号"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="?attr/uiInk2"
                             android:textSize="13sp" />
 
                         <TextView
@@ -679,7 +679,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="monospace"
                             android:text=""
-                            android:textColor="@color/text_primary"
+                            android:textColor="?attr/uiInk"
                             android:textSize="13sp" />
                     </LinearLayout>
 
@@ -706,7 +706,7 @@
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:text="保修期"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="?attr/uiInk2"
                             android:textSize="13sp" />
 
                         <TextView
@@ -714,7 +714,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text=""
-                            android:textColor="@color/text_primary"
+                            android:textColor="?attr/uiInk"
                             android:textSize="13sp" />
                     </LinearLayout>
 
@@ -741,7 +741,7 @@
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:text="功效"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="?attr/uiInk2"
                             android:textSize="13sp" />
 
                         <TextView
@@ -749,7 +749,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text=""
-                            android:textColor="@color/text_primary"
+                            android:textColor="?attr/uiInk"
                             android:textSize="13sp" />
                     </LinearLayout>
 
@@ -776,7 +776,7 @@
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:text="适合肤质"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="?attr/uiInk2"
                             android:textSize="13sp" />
 
                         <TextView
@@ -784,7 +784,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text=""
-                            android:textColor="@color/text_primary"
+                            android:textColor="?attr/uiInk"
                             android:textSize="13sp" />
                     </LinearLayout>
 
@@ -811,7 +811,7 @@
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:text="规格"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="?attr/uiInk2"
                             android:textSize="13sp" />
 
                         <TextView
@@ -819,7 +819,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text=""
-                            android:textColor="@color/text_primary"
+                            android:textColor="?attr/uiInk"
                             android:textSize="13sp" />
                     </LinearLayout>
 
@@ -846,7 +846,7 @@
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:text="库存阈值"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="?attr/uiInk2"
                             android:textSize="13sp" />
 
                         <TextView
@@ -854,7 +854,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text=""
-                            android:textColor="@color/text_primary"
+                            android:textColor="?attr/uiInk"
                             android:textSize="13sp" />
                     </LinearLayout>
 
@@ -881,7 +881,7 @@
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:text="单价"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="?attr/uiInk2"
                             android:textSize="13sp" />
 
                         <TextView
@@ -889,7 +889,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text=""
-                            android:textColor="@color/text_primary"
+                            android:textColor="?attr/uiInk"
                             android:textSize="13sp" />
                     </LinearLayout>
 
@@ -916,7 +916,7 @@
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:text="购买日期"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="?attr/uiInk2"
                             android:textSize="13sp" />
 
                         <TextView
@@ -924,7 +924,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text=""
-                            android:textColor="@color/text_primary"
+                            android:textColor="?attr/uiInk"
                             android:textSize="13sp" />
                     </LinearLayout>
 
@@ -951,7 +951,7 @@
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:text="过期日期"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="?attr/uiInk2"
                             android:textSize="13sp" />
 
                         <TextView
@@ -959,7 +959,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text=""
-                            android:textColor="@color/text_primary"
+                            android:textColor="?attr/uiInk"
                             android:textSize="13sp" />
                     </LinearLayout>
                 </LinearLayout>
@@ -969,10 +969,10 @@
                     android:id="@+id/layout_tags_section"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="24dp"
                     android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_detail_info_row_warm"
+                    android:background="@drawable/ui_card_soft"
                     android:orientation="vertical"
                     android:padding="14dp"
                     android:visibility="gone">
@@ -981,7 +981,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="标签"
-                        android:textColor="@color/text_hint"
+                        android:textColor="?attr/uiInk3"
                         android:textSize="11sp" />
 
                     <LinearLayout
@@ -998,10 +998,10 @@
                     android:id="@+id/layout_note_section"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="24dp"
                     android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_detail_info_row_warm"
+                    android:background="@drawable/ui_card_soft"
                     android:orientation="vertical"
                     android:padding="14dp"
                     android:visibility="gone">
@@ -1010,7 +1010,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="备注"
-                        android:textColor="@color/text_hint"
+                        android:textColor="?attr/uiInk3"
                         android:textSize="11sp" />
 
                     <TextView
@@ -1019,7 +1019,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:text=""
-                        android:textColor="@color/text_secondary"
+                        android:textColor="?attr/uiInk2"
                         android:textSize="13sp"
                         android:lineSpacingExtra="4dp" />
                 </LinearLayout>
@@ -1028,8 +1028,8 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="24dp"
                     android:layout_marginTop="16dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
@@ -1039,7 +1039,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="录入者: 未知"
-                        android:textColor="@color/text_hint"
+                        android:textColor="?attr/uiInk3"
                         android:textSize="11sp" />
 
                     <View
@@ -1052,7 +1052,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text=""
-                        android:textColor="@color/text_hint"
+                        android:textColor="?attr/uiInk3"
                         android:textSize="11sp" />
                 </LinearLayout>
 
@@ -1061,8 +1061,8 @@
                     android:id="@+id/layout_borrow_section"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="24dp"
                     android:layout_marginTop="20dp"
                     android:orientation="vertical"
                     android:visibility="gone">
@@ -1078,7 +1078,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="📋 领用记录"
-                            android:textColor="@color/text_primary"
+                            android:textColor="?attr/uiInk"
                             android:textSize="13sp"
                             android:textStyle="bold" />
 
@@ -1087,7 +1087,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="查看全部"
-                            android:textColor="@color/primary"
+                            android:textColor="?attr/uiPrimary"
                             android:textSize="12sp" />
                     </LinearLayout>
 
@@ -1096,7 +1096,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:background="@drawable/bg_detail_info_row_warm"
+                        android:background="@drawable/ui_card_soft"
                         android:orientation="vertical" />
                 </LinearLayout>
 
@@ -1105,8 +1105,8 @@
                     android:id="@+id/layout_flow_log_section"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="24dp"
                     android:layout_marginTop="20dp"
                     android:orientation="vertical"
                     android:visibility="gone">
@@ -1115,7 +1115,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="📜 流转日志"
-                        android:textColor="@color/text_primary"
+                        android:textColor="?attr/uiInk"
                         android:textSize="13sp"
                         android:textStyle="bold" />
 
@@ -1124,7 +1124,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:background="@drawable/bg_detail_info_row_warm"
+                        android:background="@drawable/ui_card_soft"
                         android:orientation="vertical" />
                 </LinearLayout>
             </LinearLayout>
@@ -1136,7 +1136,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:background="@color/card"
+        android:background="?attr/uiSurface"
         android:elevation="8dp"
         android:orientation="horizontal"
         android:paddingStart="16dp"
@@ -1150,10 +1150,10 @@
             android:layout_height="48dp"
             android:layout_weight="1"
             android:layout_marginEnd="6dp"
-            android:background="@drawable/bg_button_outline_warm"
+            android:background="@drawable/ui_button_outline"
             android:gravity="center"
             android:text="✏️ 编辑"
-            android:textColor="@color/primary"
+            android:textColor="?attr/uiPrimary"
             android:textSize="14sp" />
 
         <TextView
@@ -1163,10 +1163,10 @@
             android:layout_weight="1"
             android:layout_marginStart="6dp"
             android:layout_marginEnd="6dp"
-            android:background="@drawable/bg_button_primary_warm"
+            android:background="@drawable/ui_button_primary"
             android:gravity="center"
             android:text="📤 领用"
-            android:textColor="@color/white"
+            android:textColor="?attr/uiSurface"
             android:textSize="14sp"
             android:textStyle="bold" />
 
@@ -1176,10 +1176,10 @@
             android:layout_height="48dp"
             android:layout_weight="1"
             android:layout_marginStart="6dp"
-            android:background="@drawable/bg_button_outline_warm"
+            android:background="@drawable/ui_button_outline"
             android:gravity="center"
             android:text="🤝 借出"
-            android:textColor="@color/primary"
+            android:textColor="?attr/uiPrimary"
             android:textSize="14sp" />
     </LinearLayout>
 </FrameLayout>

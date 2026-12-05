@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="10dp"
-    android:background="@drawable/bg_card_warm"
+    android:background="@drawable/ui_card"
     android:elevation="2dp"
     android:gravity="center_vertical"
     android:orientation="horizontal"
@@ -13,7 +13,7 @@
         android:id="@+id/tv_icon"
         android:layout_width="40dp"
         android:layout_height="40dp"
-        android:background="@drawable/bg_circle_warm"
+        android:background="@drawable/ui_icon_primary"
         android:gravity="center"
         android:textSize="24sp" />
 
@@ -28,7 +28,7 @@
             android:id="@+id/tv_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/uiInk"
             android:textSize="15sp"
             android:textStyle="bold" />
 
@@ -43,14 +43,14 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="12dp"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/uiInk2"
                 android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/tv_expiring"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/danger"
+                android:textColor="?attr/uiClay"
                 android:textSize="12sp" />
         </LinearLayout>
     </LinearLayout>
@@ -59,6 +59,6 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="›"
-        android:textColor="@color/text_hint"
+        android:textColor="?attr/uiInk3"
         android:textSize="20sp" />
 </LinearLayout>

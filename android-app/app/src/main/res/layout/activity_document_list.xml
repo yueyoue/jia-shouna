@@ -2,14 +2,14 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="?attr/uiBg"
     android:orientation="vertical">
 
     <!-- 顶部栏 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/card"
+        android:background="?attr/uiSurface"
         android:elevation="2dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -25,14 +25,14 @@
             android:gravity="center"
             android:text="←"
             android:textSize="20sp"
-            android:textColor="@color/text_primary" />
+            android:textColor="?attr/uiInk" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="📁 文件档案"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/uiInk"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -44,7 +44,7 @@
             android:gravity="center"
             android:text="+"
             android:textSize="22sp"
-            android:textColor="@color/primary" />
+            android:textColor="?attr/uiPrimary" />
     </LinearLayout>
 
     <!-- 分类筛选 -->
@@ -52,7 +52,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:scrollbars="none"
-        android:background="@color/card"
+        android:background="?attr/uiSurface"
         android:paddingTop="8dp"
         android:paddingBottom="8dp">
 
@@ -68,7 +68,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/border" />
+        android:background="?attr/uiLine" />
 
     <!-- 统计栏 -->
     <LinearLayout
@@ -86,7 +86,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="共 0 份"
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/uiInk2"
             android:textSize="12sp" />
 
         <TextView
@@ -96,7 +96,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="⚠ 即将到期 0"
-            android:textColor="#ED8936"
+            android:textColor="?attr/uiAmber"
             android:textSize="12sp" />
 
         <TextView
@@ -130,7 +130,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:text="暂无文件档案"
-            android:textColor="@color/text_hint"
+            android:textColor="?attr/uiInk3"
             android:textSize="15sp" />
 
         <TextView
@@ -138,7 +138,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:text="点击右上角 + 添加证件、合同、票据等"
-            android:textColor="@color/text_hint"
+            android:textColor="?attr/uiInk3"
             android:textSize="12sp" />
     </LinearLayout>
 

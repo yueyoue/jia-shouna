@@ -63,7 +63,7 @@
             android:layout_gravity="center"
             android:layout_marginTop="28dp"
             android:text="家收纳"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/uiInk"
             android:textSize="32sp"
             android:textStyle="bold" />
 
@@ -75,7 +75,7 @@
             android:layout_marginTop="4dp"
             android:letterSpacing="0.15"
             android:text="HOME STORAGE"
-            android:textColor="@color/primary"
+            android:textColor="?attr/uiPrimary"
             android:textSize="11sp"
             android:textStyle="bold" />
 
@@ -120,7 +120,7 @@
             android:layout_marginBottom="40dp"
             android:alpha="0.5"
             android:text="© 2024 家收纳 · 让生活井然有序"
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/uiInk2"
             android:textSize="11sp" />
     </LinearLayout>
 </FrameLayout>

@@ -2,14 +2,14 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="@android:color/transparent"
     android:orientation="vertical">
 
     <!-- 顶部导航 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/card"
+        android:background="?attr/uiSurface"
         android:elevation="2dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -22,10 +22,10 @@
             android:id="@+id/btn_back"
             android:layout_width="32dp"
             android:layout_height="32dp"
-            android:background="@drawable/bg_icon_btn_rounded"
+            android:background="@drawable/ui_icon_primary"
             android:gravity="center"
             android:text="←"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/uiInk"
             android:textSize="18sp" />
 
         <TextView
@@ -35,8 +35,8 @@
             android:layout_weight="1"
             android:paddingStart="12dp"
             android:text="所有物品"
-            android:textColor="@color/text_primary"
-            android:textSize="16sp"
+            android:textColor="?attr/uiInk"
+            android:textSize="17sp"
             android:textStyle="bold" />
 
         <TextView
@@ -44,20 +44,20 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="0 件"
-            android:textColor="@color/text_hint"
+            android:textColor="?attr/uiInk3"
             android:textSize="12sp" />
     </LinearLayout>
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/border" />
+        android:background="?attr/uiLine" />
 
     <!-- 搜索栏 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/card"
+        android:background="?attr/uiSurface"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:padding="12dp">
@@ -67,14 +67,14 @@
             android:layout_width="0dp"
             android:layout_height="40dp"
             android:layout_weight="1"
-            android:background="@drawable/bg_input_warm"
+            android:background="@drawable/ui_input"
             android:drawableStart="@android:drawable/ic_menu_search"
             android:drawablePadding="8dp"
             android:hint="搜索物品名称..."
             android:inputType="text"
             android:paddingStart="12dp"
             android:paddingEnd="12dp"
-            android:textColorHint="@color/text_hint"
+            android:textColorHint="?attr/uiInk3"
             android:textSize="13sp" />
     </LinearLayout>
 
@@ -91,8 +91,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp" />
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp" />
     </HorizontalScrollView>
 
     <!-- 物品列表 -->
@@ -130,7 +130,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="暂无物品"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/uiInk"
             android:textSize="14sp" />
     </LinearLayout>
 </LinearLayout>

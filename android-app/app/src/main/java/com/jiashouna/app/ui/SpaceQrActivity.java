@@ -28,7 +28,7 @@ import java.util.Hashtable;
  * 空间二维码展示页面
  * 生成并显示空间的二维码，支持保存到相册
  */
-public class SpaceQrActivity extends AppCompatActivity {
+public class SpaceQrActivity extends BaseActivity {
     private int spaceId;
     private String spaceName;
     private String spaceCode;

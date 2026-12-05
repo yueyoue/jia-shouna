@@ -2,14 +2,14 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="?attr/uiBg"
     android:orientation="vertical">
 
     <!-- 顶部导航栏 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:background="@color/card"
+        android:background="?attr/uiSurface"
         android:elevation="2dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -23,7 +23,7 @@
             android:background="@drawable/bg_icon_btn_rounded"
             android:gravity="center"
             android:text="←"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/uiInk"
             android:textSize="18sp" />
 
         <TextView
@@ -33,7 +33,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="新建空间"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/uiInk"
             android:textSize="17sp"
             android:textStyle="bold" />
 
@@ -86,7 +86,7 @@
                         android:layout_marginStart="8dp"
                         android:layout_weight="1"
                         android:text="所属房屋"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="?attr/uiInk2"
                         android:textSize="13sp" />
 
                     <TextView
@@ -112,7 +112,7 @@
                     android:gravity="center"
                     android:padding="12dp"
                     android:text="还没有家庭，请先创建一个家"
-                    android:textColor="@color/text_hint"
+                    android:textColor="?attr/uiInk3"
                     android:textSize="13sp"
                     android:visibility="gone" />
 
@@ -122,7 +122,7 @@
                     android:layout_height="1dp"
                     android:layout_marginTop="8dp"
                     android:layout_marginBottom="8dp"
-                    android:background="@color/border" />
+                    android:background="?attr/uiLine" />
 
                 <!-- 上级空间 -->
                 <LinearLayout
@@ -150,7 +150,7 @@
                         android:layout_marginStart="8dp"
                         android:layout_weight="1"
                         android:text="上级空间"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="?attr/uiInk2"
                         android:textSize="13sp" />
 
                     <TextView
@@ -158,7 +158,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="一级空间 (无上级)"
-                        android:textColor="@color/text_primary"
+                        android:textColor="?attr/uiInk"
                         android:textSize="13sp" />
 
                     <TextView
@@ -168,7 +168,7 @@
                         android:layout_marginStart="4dp"
                         android:padding="4dp"
                         android:text="▾"
-                        android:textColor="@color/text_hint"
+                        android:textColor="?attr/uiInk3"
                         android:textSize="14sp" />
                 </LinearLayout>
             </LinearLayout>
@@ -217,8 +217,8 @@
                     android:hint="输入空间名称"
                     android:paddingStart="16dp"
                     android:paddingEnd="16dp"
-                    android:textColor="@color/text_primary"
-                    android:textColorHint="@color/text_hint"
+                    android:textColor="?attr/uiInk"
+                    android:textColorHint="?attr/uiInk3"
                     android:textSize="14sp" />
 
                 <!-- 图标选择 -->
@@ -227,7 +227,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="空间图标"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/uiInk2"
                     android:textSize="12sp" />
 
                 <HorizontalScrollView
@@ -249,7 +249,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="主题颜色"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/uiInk2"
                     android:textSize="12sp" />
 
                 <LinearLayout
@@ -285,7 +285,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="全家共享"
-                        android:textColor="@color/text_primary"
+                        android:textColor="?attr/uiInk"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
@@ -294,7 +294,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:text="所有家庭成员均可查看此空间"
-                        android:textColor="@color/text_hint"
+                        android:textColor="?attr/uiInk3"
                         android:textSize="12sp" />
                 </LinearLayout>
 
@@ -314,7 +314,7 @@
                 android:background="@drawable/bg_button_outline_warm"
                 android:gravity="center"
                 android:text="🗑 删除该空间"
-                android:textColor="@color/danger"
+                android:textColor="?attr/uiClay"
                 android:textSize="15sp"
                 android:textStyle="bold"
                 android:visibility="gone" />
@@ -327,7 +327,7 @@
                 android:paddingTop="24dp"
                 android:paddingBottom="24dp"
                 android:text="让每一个物品都有自己的归宿"
-                android:textColor="@color/text_hint"
+                android:textColor="?attr/uiInk3"
                 android:textSize="13sp" />
         </LinearLayout>
     </ScrollView>
@@ -336,7 +336,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/card"
+        android:background="?attr/uiSurface"
         android:elevation="8dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -354,7 +354,7 @@
             android:paddingStart="24dp"
             android:paddingEnd="24dp"
             android:text="取消"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/uiInk"
             android:textSize="15sp"
             android:textStyle="bold" />
 
@@ -366,7 +366,7 @@
             android:layout_weight="1"
             android:background="@drawable/bg_button_primary_warm"
             android:text="确认创建"
-            android:textColor="@color/white"
+            android:textColor="?attr/uiSurface"
             android:textSize="15sp"
             android:textStyle="bold" />
     </LinearLayout>
