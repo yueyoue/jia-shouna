@@ -29,7 +29,7 @@ public class HomeFragment extends Fragment {
     private TextView tvGreeting, tvHouseInfo, tvDate;
     private boolean guideDialogShown = false;
     private TextView tvItemCount, tvSpaceCount, tvExpiringCount, tvMemberCount;
-    private LinearLayout llExpiringList, llRecentList;
+    private LinearLayout llExpiringList, llRecentList, llFrequentSpaces;
     private LinearLayout layoutCategoryChips;
     private String selectedCategory = "";
     private int houseId = 0;
@@ -57,6 +57,7 @@ public class HomeFragment extends Fragment {
         // Lists
         llExpiringList = v.findViewById(R.id.ll_expiring_list);
         llRecentList = v.findViewById(R.id.ll_recent_list);
+        llFrequentSpaces = v.findViewById(R.id.ll_frequent_spaces);
 
         // Category chips
         layoutCategoryChips = v.findViewById(R.id.layout_category_chips);
@@ -143,9 +144,6 @@ public class HomeFragment extends Fragment {
             startActivity(i);
         });
         v.findViewById(R.id.btn_handle_expiring).setOnClickListener(e -> switchTab(R.id.nav_reminders));
-        v.findViewById(R.id.space_kitchen).setOnClickListener(e -> switchTab(R.id.nav_spaces));
-        v.findViewById(R.id.space_fridge).setOnClickListener(e -> switchTab(R.id.nav_spaces));
-        v.findViewById(R.id.space_living).setOnClickListener(e -> switchTab(R.id.nav_spaces));
         v.findViewById(R.id.btn_family_share_home).setOnClickListener(e ->
             startActivity(new Intent(getActivity(), FamilyShareActivity.class)));
         v.findViewById(R.id.btn_stats_home).setOnClickListener(e ->
@@ -265,13 +263,21 @@ public class HomeFragment extends Fragment {
                 if (getActivity() == null) return;
                 getActivity().runOnUiThread(() -> {
                     try {
-                        if (data.has("list")) {
-                            tvSpaceCount.setText(String.valueOf(data.getAsJsonArray("list").size()));
+                        if (data.has("list") && !data.get("list").isJsonNull()) {
+                            JsonArray spaces = data.getAsJsonArray("list");
+                            tvSpaceCount.setText(String.valueOf(spaces.size()));
+                            renderFrequentSpaces(spaces);
+                        } else {
+                            renderFrequentSpaces(new JsonArray());
                         }
-                    } catch (Exception ignored) {}
+                    } catch (Exception e) {
+                        renderFrequentSpaces(new JsonArray());
+                    }
                 });
             }
-            @Override public void onError(String msg) {}
+            @Override public void onError(String msg) {
+                if (getActivity() != null) getActivity().runOnUiThread(() -> renderFrequentSpaces(new JsonArray()));
+            }
         });
 
         // 获取提醒统计
@@ -316,7 +322,7 @@ public class HomeFragment extends Fragment {
                             if (list.size() == 0) {
                                 addEmptyHint(llExpiringList, "暂无临期物品 👍");
                             } else {
-                                for (int i = 0; i < Math.min(list.size(), 5); i++) {
+                                for (int i = 0; i < Math.min(list.size(), 3); i++) {
                                     addExpiringItem(list.get(i).getAsJsonObject());
                                 }
                             }
@@ -614,133 +620,190 @@ public class HomeFragment extends Fragment {
         }
     }
 
+    /**
+     * 常去空间：用真实空间数据渲染横向卡片，点击直达空间详情。
+     * 按物品数排序取前 3 个；无空间时给出引导。
+     */
+    private void renderFrequentSpaces(JsonArray spaces) {
+        if (getActivity() == null || llFrequentSpaces == null) return;
+        llFrequentSpaces.removeAllViews();
+
+        List<JsonObject> sorted = new ArrayList<>();
+        if (spaces != null) {
+            for (int i = 0; i < spaces.size(); i++) {
+                try { sorted.add(spaces.get(i).getAsJsonObject()); } catch (Exception ignored) {}
+            }
+        }
+        final int[] iconBg = {R.drawable.ui_icon_space1, R.drawable.ui_icon_space2, R.drawable.ui_icon_space3};
+        final int[] iconFg = {R.attr.uiSpace1Fg, R.attr.uiSpace2Fg, R.attr.uiSpace3Fg};
+        final String[] glyphs = {"⌂", "◫", "❄"};
+
+        // 按 item_count 降序，取前 3
+        try {
+            sorted.sort((a, b) -> {
+                int ca = a.has("item_count") && !a.get("item_count").isJsonNull() ? a.get("item_count").getAsInt() : 0;
+                int cb = b.has("item_count") && !b.get("item_count").isJsonNull() ? b.get("item_count").getAsInt() : 0;
+                return Integer.compare(cb, ca);
+            });
+        } catch (Exception ignored) {}
+
+        if (sorted.isEmpty()) {
+            TextView empty = new TextView(getActivity());
+            empty.setText("还没有空间，去「空间」页创建一个吧 ›");
+            empty.setTextSize(13);
+            empty.setTextColor(ThemeManager.color(requireContext(), R.attr.uiInk3, 0xFF6E746E));
+            empty.setPadding(dp(12), dp(20), dp(12), dp(20));
+            empty.setOnClickListener(e -> switchTab(R.id.nav_spaces));
+            llFrequentSpaces.addView(empty);
+            return;
+        }
+
+        int count = Math.min(sorted.size(), 3);
+        for (int i = 0; i < count; i++) {
+            JsonObject sp = sorted.get(i);
+            final int spaceId = sp.has("id") && !sp.get("id").isJsonNull() ? sp.get("id").getAsInt() : 0;
+            String name = sp.has("name") && !sp.get("name").isJsonNull() ? sp.get("name").getAsString() : "空间";
+            int itemCount = sp.has("item_count") && !sp.get("item_count").isJsonNull() ? sp.get("item_count").getAsInt() : 0;
+
+            LinearLayout card = new LinearLayout(getActivity());
+            card.setOrientation(LinearLayout.VERTICAL);
+            card.setBackgroundResource(R.drawable.ui_card);
+            card.setPadding(dp(10), dp(10), dp(10), dp(10));
+            LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(dp(116), LinearLayout.LayoutParams.WRAP_CONTENT);
+            if (i > 0) cardLp.leftMargin = dp(10);
+            card.setLayoutParams(cardLp);
+
+            TextView icon = new TextView(getActivity());
+            icon.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(62)));
+            icon.setBackgroundResource(iconBg[i % iconBg.length]);
+            icon.setGravity(Gravity.CENTER);
+            icon.setText(glyphs[i % glyphs.length]);
+            icon.setTextSize(28);
+            icon.setTextColor(ThemeManager.color(requireContext(), iconFg[i % iconFg.length], 0xFF2F6B5F));
+            card.addView(icon);
+
+            TextView tvName = new TextView(getActivity());
+            tvName.setText(name);
+            tvName.setTextSize(13);
+            tvName.setTypeface(null, Typeface.BOLD);
+            tvName.setMaxLines(1);
+            tvName.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            tvName.setTextColor(ThemeManager.color(requireContext(), R.attr.uiInk, 0xFF22262B));
+            LinearLayout.LayoutParams nameLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            nameLp.topMargin = dp(8);
+            tvName.setLayoutParams(nameLp);
+            card.addView(tvName);
+
+            TextView tvCount = new TextView(getActivity());
+            tvCount.setText(itemCount + " 件物品");
+            tvCount.setTextSize(10);
+            tvCount.setTextColor(ThemeManager.color(requireContext(), R.attr.uiInk2, 0xFF66706A));
+            card.addView(tvCount);
+
+            final String finalName = name;
+            card.setClickable(true);
+            card.setFocusable(true);
+            card.setOnClickListener(e -> {
+                if (spaceId <= 0) { switchTab(R.id.nav_spaces); return; }
+                Intent intent = new Intent(getActivity(), com.jiashouna.app.ui.SpaceDetailActivity.class);
+                intent.putExtra("space_id", spaceId);
+                intent.putExtra("space_name", finalName);
+                intent.putExtra("house_id", houseId);
+                startActivity(intent);
+            });
+            llFrequentSpaces.addView(card);
+        }
+    }
+
     private void addExpiringItem(JsonObject item) {
         if (getActivity() == null) return;
 
+        // 紧凑单行：小缩略图 + 名称/位置 + 到期标签，单条约 56dp，多条也不撑高页面
         LinearLayout row = new LinearLayout(getActivity());
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(0, dp(16), 0, dp(16));
+        row.setPadding(dp(2), dp(7), dp(2), dp(7));
         row.setLayoutParams(new LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
-        // Image thumbnail
-        FrameLayout imgFrame = new FrameLayout(getActivity());
-        LinearLayout.LayoutParams imgLp = new LinearLayout.LayoutParams(dp(64), dp(64));
-        imgFrame.setLayoutParams(imgLp);
-
-        android.widget.ImageView imgView = new android.widget.ImageView(getActivity());
-        imgView.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
-        imgView.setLayoutParams(new FrameLayout.LayoutParams(
-            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
-        android.graphics.drawable.GradientDrawable imgBg = new android.graphics.drawable.GradientDrawable();
-        imgBg.setCornerRadius(dp(8));
-        imgBg.setColor(ThemeManager.color(requireContext(), R.attr.uiPrimarySoft, 0xFFE7F0EA));
-        imgView.setBackground(imgBg);
-
+        // 40dp 小缩略图
+        android.widget.ImageView thumb = new android.widget.ImageView(getActivity());
+        thumb.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
+        thumb.setLayoutParams(new LinearLayout.LayoutParams(dp(40), dp(40)));
+        android.graphics.drawable.GradientDrawable thumbBg = new android.graphics.drawable.GradientDrawable();
+        thumbBg.setCornerRadius(dp(9));
+        thumbBg.setColor(ThemeManager.color(requireContext(), R.attr.uiPrimarySoft, 0xFFE7F0EA));
+        thumb.setBackground(thumbBg);
         String coverImage = item.has("cover_image") && !item.get("cover_image").isJsonNull()
             ? item.get("cover_image").getAsString() : "";
         if (!coverImage.isEmpty()) {
-            try {
-                com.bumptech.glide.Glide.with(getActivity())
-                    .load(coverImage)
-                    .centerCrop()
-                    .into(imgView);
-            } catch (Exception ignored) {}
+            try { com.bumptech.glide.Glide.with(getActivity()).load(coverImage).centerCrop().into(thumb); }
+            catch (Exception ignored) {}
         } else {
-            TextView emoji = new TextView(getActivity());
-            emoji.setText("📦");
-            emoji.setTextSize(24);
-            emoji.setGravity(Gravity.CENTER);
-            FrameLayout.LayoutParams emojiLp = new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT);
-            emoji.setLayoutParams(emojiLp);
-            imgFrame.addView(imgView);
-            imgFrame.addView(emoji);
+            thumb.setImageResource(R.drawable.ic_launcher_foreground);
         }
-        if (coverImage.isEmpty()) {
-            imgFrame.addView(imgView);
-        } else {
-            imgFrame.addView(imgView);
-        }
-        row.addView(imgFrame);
+        row.addView(thumb);
 
-        // Info
+        // 名称 + 位置
         LinearLayout info = new LinearLayout(getActivity());
         info.setOrientation(LinearLayout.VERTICAL);
         LinearLayout.LayoutParams infoLp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1);
-        infoLp.leftMargin = dp(16);
+        infoLp.leftMargin = dp(10);
         info.setLayoutParams(infoLp);
-
-        // Name + expiry tag
-        LinearLayout topRow = new LinearLayout(getActivity());
-        topRow.setOrientation(LinearLayout.HORIZONTAL);
-        topRow.setGravity(Gravity.CENTER_VERTICAL);
 
         TextView name = new TextView(getActivity());
         name.setText(item.has("name") ? item.get("name").getAsString() : "");
-        name.setTextSize(16);
+        name.setTextSize(13);
         name.setTextColor(ThemeManager.color(requireContext(), R.attr.uiInk, 0xFF22262B));
         name.setTypeface(null, Typeface.BOLD);
-        LinearLayout.LayoutParams nameLp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1);
-        name.setLayoutParams(nameLp);
-        topRow.addView(name);
+        name.setMaxLines(1);
+        name.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        info.addView(name);
 
-        // Expiry status
+        String spaceName = item.has("space_name") && !item.get("space_name").isJsonNull()
+            ? item.get("space_name").getAsString() : "";
+        TextView loc = new TextView(getActivity());
+        loc.setText(spaceName);
+        loc.setTextSize(10);
+        loc.setTextColor(ThemeManager.color(requireContext(), R.attr.uiInk2, 0xFF66706A));
+        loc.setMaxLines(1);
+        loc.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        info.addView(loc);
+        row.addView(info);
+
+        // 到期提示
         String expiry = item.has("expiry_date") && !item.get("expiry_date").isJsonNull()
             ? item.get("expiry_date").getAsString() : "";
-        TextView expiryTag = new TextView(getActivity());
+        String expiryText = "";
         if (!expiry.isEmpty()) {
             try {
                 SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
                 Date expiryDate = sdf.parse(expiry);
-                long diff = expiryDate.getTime() - System.currentTimeMillis();
-                long daysLeft = diff / (1000 * 60 * 60 * 24);
-                if (daysLeft < 0) {
-                    expiryTag.setText("已过期");
-                    expiryTag.setTextColor(ThemeManager.color(requireContext(), R.attr.uiClay, 0xFF9E4A32));
-                    expiryTag.setTypeface(null, Typeface.BOLD);
-                } else if (daysLeft <= 2) {
-                    expiryTag.setText("还有 " + daysLeft + " 天过期");
-                    expiryTag.setTextColor(ThemeManager.color(requireContext(), R.attr.uiAmber, 0xFF8A5A2B));
-                } else {
-                    expiryTag.setText("还有 " + daysLeft + " 天过期");
-                    expiryTag.setTextColor(ThemeManager.color(requireContext(), R.attr.uiAmber, 0xFF8A5A2B));
-                }
-            } catch (Exception e) {
-                expiryTag.setText(expiry);
-                expiryTag.setTextColor(ThemeManager.color(requireContext(), R.attr.uiAmber, 0xFF8A5A2B));
-            }
+                long daysLeft = (expiryDate.getTime() - System.currentTimeMillis()) / (1000L * 60 * 60 * 24);
+                if (daysLeft < 0) expiryText = "已过期";
+                else if (daysLeft == 0) expiryText = "今天到期";
+                else expiryText = "还剩 " + daysLeft + " 天";
+            } catch (Exception e) { expiryText = expiry; }
         }
-        expiryTag.setTextSize(12);
-        topRow.addView(expiryTag);
-        info.addView(topRow);
-
-        // Location
-        String spaceName = item.has("space_name") && !item.get("space_name").isJsonNull()
-            ? item.get("space_name").getAsString() : "未分类";
-        TextView location = new TextView(getActivity());
-        location.setText("📍 " + spaceName);
-        location.setTextSize(12);
-        location.setTextColor(ThemeManager.color(requireContext(), R.attr.uiInk2, 0xFF66706A));
-        LinearLayout.LayoutParams locLp = new LinearLayout.LayoutParams(
+        TextView expiryTag = new TextView(getActivity());
+        expiryTag.setText(expiryText);
+        expiryTag.setTextSize(11);
+        expiryTag.setBackgroundResource(R.drawable.ui_tag_soft);
+        expiryTag.setGravity(Gravity.CENTER);
+        expiryTag.setPadding(dp(8), dp(3), dp(8), dp(3));
+        expiryTag.setTextColor(ThemeManager.color(requireContext(), R.attr.uiClay, 0xFF9E4A32));
+        LinearLayout.LayoutParams tagLp = new LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        locLp.topMargin = dp(4);
-        location.setLayoutParams(locLp);
-        info.addView(location);
+        tagLp.leftMargin = dp(8);
+        expiryTag.setLayoutParams(tagLp);
+        row.addView(expiryTag);
 
-        row.addView(info);
-
-        // Click to detail
         int itemId = 0;
         try {
-            if (item.has("id") && !item.get("id").isJsonNull()) {
-                itemId = item.get("id").getAsInt();
-            }
+            if (item.has("id") && !item.get("id").isJsonNull()) itemId = item.get("id").getAsInt();
         } catch (Exception ignored) {}
         if (itemId > 0) {
-            row.setClickable(true);
-            row.setFocusable(true);
             final int finalItemId = itemId;
             row.setOnClickListener(e -> {
                 Intent intent = new Intent(getActivity(), ItemDetailActivity.class);
@@ -748,16 +811,7 @@ public class HomeFragment extends Fragment {
                 startActivity(intent);
             });
         }
-
         llExpiringList.addView(row);
-
-        // Divider (except last item)
-        View divider = new View(getActivity());
-        divider.setBackgroundColor(ThemeManager.color(requireContext(), R.attr.uiLine, 0xFFE8E5DE));
-        LinearLayout.LayoutParams divLp = new LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, dp(1));
-        divider.setLayoutParams(divLp);
-        llExpiringList.addView(divider);
     }
 
     private void addBentoItem(LinearLayout parent, JsonObject item) {

@@ -1412,24 +1412,30 @@
         android:paddingTop="12dp"
         android:paddingBottom="12dp">
 
-        <Button
+        <TextView
             android:id="@+id/btn_save_continue"
             android:layout_width="0dp"
             android:layout_height="48dp"
             android:layout_marginEnd="10dp"
             android:layout_weight="1"
             android:background="@drawable/ui_button_outline"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
             android:text="保存并继续"
             android:textColor="?attr/uiPrimary"
             android:textSize="15sp"
             android:textStyle="bold" />
 
-        <Button
+        <TextView
             android:id="@+id/btn_save"
             android:layout_width="0dp"
             android:layout_height="48dp"
             android:layout_weight="1"
             android:background="@drawable/ui_button_primary"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
             android:text="保存并返回"
             android:textColor="?attr/uiSurface"
             android:textSize="15sp"

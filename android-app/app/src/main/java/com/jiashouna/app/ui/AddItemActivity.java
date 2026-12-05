@@ -38,7 +38,7 @@ public class AddItemActivity extends BaseActivity {
     private View spacePicker;
     private TextView tvSpaceName, tvSpacePath, tvScanHint;
     private Switch swPrivate;
-    private Button btnSave, btnSaveContinue;
+    private TextView btnSave, btnSaveContinue;
     private TextView btnStartScan, btnAddPhoto, btnAddTag, btnAlbum;
     private LinearLayout scanContainer, llPhotos, llTags;
     private TextView tabScan, tabPhoto, tabManual, tabAi;

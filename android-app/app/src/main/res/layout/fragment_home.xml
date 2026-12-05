@@ -225,10 +225,26 @@
                         </LinearLayout>
                     </LinearLayout>
 
-                    <com.jiashouna.app.ui.widget.DecorView
-                        android:layout_width="72dp"
-                        android:layout_height="72dp"
-                        app:decorMode="dash" />
+                    <!-- 右侧装饰：同心弧 + 收纳徽章，填补留白 -->
+                    <FrameLayout
+                        android:layout_width="76dp"
+                        android:layout_height="76dp">
+
+                        <com.jiashouna.app.ui.widget.DecorView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            app:decorMode="arcs" />
+
+                        <TextView
+                            android:layout_width="46dp"
+                            android:layout_height="46dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/ui_icon_primary"
+                            android:gravity="center"
+                            android:text="⌂"
+                            android:textColor="?attr/uiSurface"
+                            android:textSize="22sp" />
+                    </FrameLayout>
                 </LinearLayout>
 
                 <View
@@ -533,13 +549,16 @@
                 <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="10dp"
                     android:background="@drawable/ui_card_alert"
-                    android:padding="14dp">
+                    android:clipChildren="true"
+                    android:padding="12dp">
 
+                    <!-- 右上角斜纹点缀，不再铺满整卡 -->
                     <com.jiashouna.app.ui.widget.DecorView
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
+                        android:layout_width="72dp"
+                        android:layout_height="72dp"
+                        android:layout_gravity="top|end"
                         app:decorMode="stripes" />
 
                     <LinearLayout
@@ -554,13 +573,13 @@
                             android:orientation="horizontal">
 
                             <TextView
-                                android:layout_width="36dp"
-                                android:layout_height="36dp"
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
                                 android:background="@drawable/ui_tag_soft"
                                 android:gravity="center"
                                 android:text="◷"
                                 android:textColor="?attr/uiClay"
-                                android:textSize="18sp" />
+                                android:textSize="16sp" />
 
                             <LinearLayout
                                 android:layout_width="0dp"
@@ -580,9 +599,9 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="最早明天到期 · 点击条目查看详情"
+                                    android:text="按到期先后排列 · 点击查看详情"
                                     android:textColor="?attr/uiInk2"
-                                    android:textSize="11sp" />
+                                    android:textSize="10sp" />
                             </LinearLayout>
                         </LinearLayout>
 
@@ -590,7 +609,7 @@
                             android:id="@+id/ll_expiring_list"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
+                            android:layout_marginTop="4dp"
                             android:orientation="vertical" />
                     </LinearLayout>
                 </FrameLayout>
@@ -620,114 +639,10 @@
                     android:scrollbars="none">
 
                     <LinearLayout
+                        android:id="@+id/ll_frequent_spaces"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal">
-
-                        <LinearLayout
-                            android:id="@+id/space_kitchen"
-                            android:layout_width="116dp"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/ui_card"
-                            android:orientation="vertical"
-                            android:padding="10dp">
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="62dp"
-                                android:background="@drawable/ui_icon_space1"
-                                android:gravity="center"
-                                android:text="⌂"
-                                android:textColor="?attr/uiSpace1Fg"
-                                android:textSize="28sp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="8dp"
-                                android:text="厨房"
-                                android:textColor="?attr/uiInk"
-                                android:textSize="13sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="24 件物品"
-                                android:textColor="?attr/uiInk2"
-                                android:textSize="10sp" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:id="@+id/space_fridge"
-                            android:layout_width="116dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="10dp"
-                            android:background="@drawable/ui_card"
-                            android:orientation="vertical"
-                            android:padding="10dp">
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="62dp"
-                                android:background="@drawable/ui_icon_space3"
-                                android:gravity="center"
-                                android:text="❄"
-                                android:textColor="?attr/uiSpace3Fg"
-                                android:textSize="28sp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="8dp"
-                                android:text="冰箱冷藏室"
-                                android:textColor="?attr/uiInk"
-                                android:textSize="13sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="18 件物品"
-                                android:textColor="?attr/uiInk2"
-                                android:textSize="10sp" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:id="@+id/space_living"
-                            android:layout_width="116dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="10dp"
-                            android:background="@drawable/ui_card"
-                            android:orientation="vertical"
-                            android:padding="10dp">
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="62dp"
-                                android:background="@drawable/ui_icon_space2"
-                                android:gravity="center"
-                                android:text="◫"
-                                android:textColor="?attr/uiSpace2Fg"
-                                android:textSize="28sp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="8dp"
-                                android:text="客厅"
-                                android:textColor="?attr/uiInk"
-                                android:textSize="13sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="31 件物品"
-                                android:textColor="?attr/uiInk2"
-                                android:textSize="10sp" />
-                        </LinearLayout>
-                    </LinearLayout>
+                        android:orientation="horizontal" />
                 </HorizontalScrollView>
             </LinearLayout>
 

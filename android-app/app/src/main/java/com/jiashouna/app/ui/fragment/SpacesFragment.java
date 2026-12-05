@@ -19,7 +19,7 @@ import java.util.*;
 public class SpacesFragment extends Fragment {
     private LinearLayout layoutSpaces;
     private LinearLayout emptyView;
-    private LinearLayout addSpaceHint;
+    private View addSpaceHint;
     private TextView tvSelectedHouse;
     private int selectedHouseId = 0;
     private JsonArray houses = new JsonArray();
